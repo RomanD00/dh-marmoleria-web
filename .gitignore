@@ -49,3 +49,6 @@ render_1440_pass*.png
 lighthouse-*
 *.tmp
 *.log
+
+# Carpeta local de fotos originales sin optimizar (ya convertidas en public/assets/)
+FOTOS PARA LA WEB/

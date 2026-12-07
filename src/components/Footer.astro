@@ -1,202 +1,492 @@
 ---
-import { SITE_CONFIG, MAIN_NAV, getWhatsAppUrl, resolveMainNavHref } from '../config/site';
+import {
+  SITE_CONFIG,
+  MAIN_NAV,
+  CATALOG_DROPDOWN_ITEMS,
+  getWhatsAppUrl,
+  resolveMainNavHref,
+  resolveCatalogNavHref
+} from '../config/site';
+import { CONTACTO_INFO_CONTENT } from '../data/contacto';
+import BrandLogo from './BrandLogo.astro';
 
 const contactoNavItem = MAIN_NAV.find((item) => item.label === 'Contacto');
-const contactoHref = contactoNavItem ? resolveMainNavHref(contactoNavItem, 'light') : '/#contacto';
+const contactoHref = contactoNavItem ? resolveMainNavHref(contactoNavItem, 'light') : '/contacto';
 const galeriaNavItem = MAIN_NAV.find((item) => item.label === 'Galería');
-const galeriaHref = galeriaNavItem ? resolveMainNavHref(galeriaNavItem, 'light') : '/#obras';
+const galeriaHref = galeriaNavItem ? resolveMainNavHref(galeriaNavItem, 'light') : '/galeria';
 
-const legalLinks = [
-  SITE_CONFIG.legal.privacyHref
-    ? { label: 'Privacidad', href: SITE_CONFIG.legal.privacyHref }
-    : null,
-  SITE_CONFIG.legal.termsHref
-    ? { label: 'Términos', href: SITE_CONFIG.legal.termsHref }
-    : null,
-  SITE_CONFIG.legal.procesosHref
-    ? { label: 'Procesos', href: SITE_CONFIG.legal.procesosHref }
-    : null
-].filter((item): item is { label: string; href: string } => item !== null);
+const whatsappHref = getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera hacer una consulta.');
 ---
 
-<footer class="site-footer" id="contacto">
-  <div class="container footer-container">
-    <!-- Fila Superior: 4 Bloques Editoriales Equilibrados -->
-    <div class="footer-columns">
-      <!-- Bloque 1: Marca Oficial, Slogan e Identidad -->
-      <div class="footer-col footer-col-brand">
-        <div class="footer-brand-lockup">
-          <div class="footer-logo">
-            <img
-              src={SITE_CONFIG.logoWhite}
-              srcset="/assets/brand/logo-dh-header-white-1x.png 1x, /assets/brand/logo-dh-header-white-2x.png 2x, /assets/brand/logo-dh-header-white-3x.png 3x"
-              alt={SITE_CONFIG.name}
-              class="footer-logo-img"
-              width="114"
-              height="72"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-          <div class="footer-brand-text">
-            <p class="brand-corp-name">{SITE_CONFIG.name}</p>
-            <p class="brand-slogan">{SITE_CONFIG.slogan}</p>
-          </div>
-        </div>
-        <p class="footer-brand-desc">
+<footer class="dh-footer" id="contacto">
+  <div class="container">
+    <!-- Fila Superior: Marca Oficial + Contacto Directo -->
+    <div class="dh-footer-top">
+      <div class="dh-footer-brand">
+        <a href="/" class="dh-footer-logo-link" aria-label={`${SITE_CONFIG.name} - Ir al inicio`}>
+          <BrandLogo class="dh-footer-logo-svg" />
+        </a>
+        <p class="dh-footer-desc">
           Fabricación e instalación a medida en piedra natural, cuarzo y superficies sinterizadas.
         </p>
       </div>
 
-      <!-- Bloque 2: Contacto Directo y Cobertura -->
-      <div class="footer-col footer-col-contact">
-        <p class="footer-col-label">Contacto y cobertura</p>
-        <div class="footer-contact-stack">
-          <a
-            href={getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera hacer una consulta.')}
-            class="footer-whatsapp-link"
-            target="_blank"
-            rel="noopener noreferrer"
+      <div class="dh-footer-callout">
+        <p class="dh-footer-callout-label">CONSULTAS Y PRESUPUESTOS</p>
+        <a
+          href={whatsappHref}
+          class="dh-footer-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            class="dh-footer-wa-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            <span class="footer-icon-badge" aria-hidden="true">
-              <svg
-                class="icon-whatsapp-footer"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-                ></path>
-              </svg>
-            </span>
-            <div class="contact-info">
-              <span class="contact-phone">{SITE_CONFIG.contact.phoneDisplay}</span>
-              <span class="contact-action">Cotizá por WhatsApp</span>
-            </div>
-          </a>
-
-          <div class="footer-location-item">
-            <span class="footer-icon-badge" aria-hidden="true">
-              <svg
-                class="icon-pin"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </span>
-            <div class="location-info">
-              <span class="location-text">{SITE_CONFIG.coverage}</span>
-              <span class="location-subtext">Atención y medición en obra</span>
-            </div>
-          </div>
-        </div>
+            <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"></path>
+            <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path>
+          </svg>
+          <span>Cotizar por WhatsApp</span>
+          <span class="dh-footer-cta-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
+    </div>
 
-      <!-- Bloque 3: Navegación -->
-      <div class="footer-col footer-col-nav">
-        <p class="footer-col-label">Navegación</p>
-        <nav aria-label="Navegación de pie de página">
-          <ul class="footer-nav-list">
-            <li><a href="/#hero" class="footer-nav-link">Inicio</a></li>
-            <li><a href="/#catalogos" class="footer-nav-link">Catálogo</a></li>
-            <li><a href={galeriaHref} class="footer-nav-link">Galería</a></li>
-            <li><a href={contactoHref} class="footer-nav-link">Contacto</a></li>
+    <div class="dh-footer-rule" aria-hidden="true"></div>
+
+    <!-- Fila Central: Directorio Editorial de 4 Columnas -->
+    <div class="dh-footer-grid">
+      <!-- Columna 1: Catálogos -->
+      <div class="dh-footer-col">
+        <p class="dh-footer-col-label">CATÁLOGOS</p>
+        <nav aria-label="Catálogos en pie de página">
+          <ul class="dh-footer-list">
+            {
+              CATALOG_DROPDOWN_ITEMS.map((item) => (
+                <li>
+                  <a href={resolveCatalogNavHref(item, 'light')} class="dh-footer-link">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
       </div>
 
-      <!-- Bloque 4: Redes Sociales -->
-      <div class="footer-col footer-col-social">
-        <p class="footer-col-label">Redes sociales</p>
-        <div class="social-links" aria-label={`Redes sociales de ${SITE_CONFIG.name}`}>
-          <a
-            href={SITE_CONFIG.social.instagramUrl}
-            class="social-link-card"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Instagram de ${SITE_CONFIG.name} (@dh.marmoleria)`}
-          >
-            <span class="social-icon-btn" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </span>
-            <div class="social-link-text">
-              <span class="social-name">Instagram</span>
-              <span class="social-handle">@dh.marmoleria</span>
-            </div>
-          </a>
+      <!-- Columna 2: Navegación -->
+      <div class="dh-footer-col">
+        <p class="dh-footer-col-label">NAVEGACIÓN</p>
+        <nav aria-label="Navegación de pie de página">
+          <ul class="dh-footer-list">
+            <li><a href="/" class="dh-footer-link">Inicio</a></li>
+            <li><a href={galeriaHref} class="dh-footer-link">Galería</a></li>
+            <li><a href={contactoHref} class="dh-footer-link">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
 
-          <a
-            href={SITE_CONFIG.social.facebookUrl}
-            class="social-link-card"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Facebook de ${SITE_CONFIG.name} (Dodera Hermanos)`}
-          >
-            <span class="social-icon-btn" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-              </svg>
-            </span>
-            <div class="social-link-text">
-              <span class="social-name">Facebook</span>
-              <span class="social-handle">Dodera Hermanos</span>
-            </div>
-          </a>
+      <!-- Columna 3: Cobertura y Horarios -->
+      <div class="dh-footer-col">
+        <p class="dh-footer-col-label">COBERTURA Y HORARIOS</p>
+        <div class="dh-footer-info-group">
+          <div class="dh-footer-info-block">
+            <p class="dh-footer-info-main">{CONTACTO_INFO_CONTENT.cobertura}</p>
+            <p class="dh-footer-info-sub">Atención y medición en obra</p>
+          </div>
+          <div class="dh-footer-info-block">
+            {
+              CONTACTO_INFO_CONTENT.horarios.map((line) => (
+                <p class="dh-footer-info-main">{line}</p>
+              ))
+            }
+          </div>
         </div>
+      </div>
+
+      <!-- Columna 4: Redes -->
+      <div class="dh-footer-col">
+        <p class="dh-footer-col-label">REDES</p>
+        <ul class="dh-footer-list" aria-label={`Redes sociales de ${SITE_CONFIG.name}`}>
+          <li>
+            <a
+              href={SITE_CONFIG.social.instagramUrl}
+              class="dh-footer-social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram de ${SITE_CONFIG.name} (@dh.marmoleria)`}
+            >
+              <span>Instagram</span>
+              <span class="dh-footer-handle">@dh.marmoleria</span>
+              <span class="dh-footer-ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE_CONFIG.social.facebookUrl}
+              class="dh-footer-social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Facebook de ${SITE_CONFIG.name} (Dodera Hermanos)`}
+            >
+              <span>Facebook</span>
+              <span class="dh-footer-handle">Dodera Hermanos</span>
+              <span class="dh-footer-ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <!-- Fila Inferior: Copyright y Enlaces Vigentes -->
-    <div class="footer-bottom-row">
-      <p class="copyright-text">
+    <div class="dh-footer-rule" aria-hidden="true"></div>
+
+    <!-- Fila Inferior: Copyright (espacio derecho reservado para crédito futuro) -->
+    <div class="dh-footer-bottom">
+      <p class="dh-footer-copy">
         &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. Todos los derechos reservados.
       </p>
-      {
-        legalLinks.length > 0 && (
-          <div class="legal-links">
-            {legalLinks.map((item, idx) => (
-              <>
-                {idx > 0 && (
-                  <span class="legal-sep" aria-hidden="true">
-                    |
-                  </span>
-                )}
-                <a href={item.href} class="legal-link">
-                  {item.label}
-                </a>
-              </>
-            ))}
-          </div>
-        )
-      }
     </div>
   </div>
 </footer>
+
+<style>
+  /* ==========================================================================
+     FOOTER ARQUITECTÓNICO EDITORIAL — DH MÁRMOLES
+     Oscuro carbón (#121210), líneas finas 1px, Manrope + Plus Jakarta Sans.
+     ========================================================================== */
+  .dh-footer {
+    --ft-bg: #121210;
+    --ft-ink: #F5F3EE;
+    --ft-muted: rgba(245, 243, 238, 0.64);
+    --ft-subtle: rgba(245, 243, 238, 0.45);
+    --ft-bronze: #9C724E;
+    --ft-bronze-hover: #B0845E;
+    --ft-bronze-label: #B58A65;
+    --ft-hairline: rgba(255, 255, 255, 0.12);
+
+    background-color: var(--ft-bg);
+    color: var(--ft-ink);
+    padding-top: clamp(3.5rem, 6.5vh, 5rem);
+    padding-bottom: clamp(2rem, 4vh, 2.75rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     1. Fila Superior: Marca + Consultas
+     -------------------------------------------------------------------------- */
+  .dh-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 5vh, 3.5rem);
+  }
+
+  .dh-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    max-width: 600px;
+  }
+
+  .dh-footer-logo-link {
+    display: inline-flex;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .dh-footer-logo-link:hover {
+    opacity: 0.88;
+  }
+
+  .dh-footer-logo-link :global(.dh-footer-logo-svg) {
+    width: 126px;
+    height: 80px;
+    display: block;
+    color: #FFFFFF;
+  }
+
+  .dh-footer-desc {
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ft-muted);
+    max-width: 340px;
+    margin: 0;
+  }
+
+  .dh-footer-callout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.55rem;
+    text-align: right;
+  }
+
+  .dh-footer-callout-label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ft-bronze-label);
+    margin: 0;
+  }
+
+  .dh-footer-phone {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    line-height: 1.2;
+    margin-bottom: 0.45rem;
+    transition: color var(--transition-fast);
+  }
+
+  .dh-footer-phone:hover,
+  .dh-footer-phone:focus-visible {
+    color: var(--ft-bronze-label);
+  }
+
+  .dh-footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--ft-bronze);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.72rem 1.45rem;
+    border-radius: 9999px;
+    transition:
+      background-color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .dh-footer-cta:hover,
+  .dh-footer-cta:focus-visible {
+    background-color: var(--ft-bronze-hover);
+    transform: translateY(-1px);
+  }
+
+  .dh-footer-cta:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+  }
+
+  .dh-footer-wa-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .dh-footer-cta-arrow {
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform var(--transition-fast);
+  }
+
+  .dh-footer-cta:hover .dh-footer-cta-arrow {
+    transform: translateX(3px);
+  }
+
+  /* --------------------------------------------------------------------------
+     Divisores 1px
+     -------------------------------------------------------------------------- */
+  .dh-footer-rule {
+    width: 100%;
+    height: 1px;
+    background-color: var(--ft-hairline);
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Fila Central: 4 Columnas Limpias
+     -------------------------------------------------------------------------- */
+  .dh-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.35fr 1.2fr;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    padding: clamp(2.5rem, 5vh, 3.5rem) 0;
+  }
+
+  .dh-footer-col-label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ft-bronze-label);
+    margin: 0 0 1.25rem 0;
+  }
+
+  .dh-footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dh-footer-link {
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 400;
+    color: rgba(245, 243, 238, 0.88);
+    display: inline-block;
+    transition: color var(--transition-fast);
+  }
+
+  .dh-footer-link:hover,
+  .dh-footer-link:focus-visible {
+    color: var(--ft-bronze-label);
+  }
+
+  .dh-footer-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .dh-footer-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .dh-footer-info-main {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: rgba(245, 243, 238, 0.88);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .dh-footer-info-sub {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--ft-muted);
+    margin: 0;
+  }
+
+  .dh-footer-social-link {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    color: rgba(245, 243, 238, 0.9);
+    transition: color var(--transition-fast);
+  }
+
+  .dh-footer-handle {
+    color: var(--ft-muted);
+    font-size: 0.86rem;
+    transition: color var(--transition-fast);
+  }
+
+  .dh-footer-ext-arrow {
+    font-size: 0.85rem;
+    color: var(--ft-bronze-label);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .dh-footer-social-link:hover,
+  .dh-footer-social-link:focus-visible {
+    color: #FFFFFF;
+  }
+
+  .dh-footer-social-link:hover .dh-footer-handle,
+  .dh-footer-social-link:focus-visible .dh-footer-handle {
+    color: var(--ft-bronze-label);
+  }
+
+  .dh-footer-social-link:hover .dh-footer-ext-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* --------------------------------------------------------------------------
+     3. Fila Inferior: Copyright (espacio derecho reservado)
+     -------------------------------------------------------------------------- */
+  .dh-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: clamp(1.5rem, 3vh, 2rem);
+  }
+
+  .dh-footer-copy {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--ft-subtle);
+    margin: 0;
+  }
+
+  .dh-footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--ft-subtle);
+  }
+
+  .dh-footer-legal-link:hover {
+    color: var(--ft-ink);
+  }
+
+  /* --------------------------------------------------------------------------
+     Responsive (960px, 640px, 420px)
+     -------------------------------------------------------------------------- */
+  @media (max-width: 960px) {
+    .dh-footer-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2.25rem;
+    }
+
+    .dh-footer-callout {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .dh-footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem 2rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dh-footer-brand {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+
+    .dh-footer-logo-link :global(.dh-footer-logo-svg) {
+      width: 108px;
+      height: 68px;
+    }
+
+    .dh-footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 1.25rem;
+    }
+
+    .dh-footer-col:nth-child(3),
+    .dh-footer-col:nth-child(4) {
+      grid-column: span 2;
+    }
+  }
+</style>

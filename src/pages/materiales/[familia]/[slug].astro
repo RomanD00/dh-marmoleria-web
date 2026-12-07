@@ -1,0 +1,478 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getWhatsAppUrl } from '../../../config/site';
+import {
+  MATERIAL_MODELS,
+  getFamilyMeta,
+  getModelBySlug,
+  type MaterialFamilySlug
+} from '../../../data/materiales-catalogo';
+
+export function getStaticPaths() {
+  return MATERIAL_MODELS.map((model) => ({
+    params: {
+      familia: model.family,
+      slug: model.slug
+    }
+  }));
+}
+
+const familiaSlug = Astro.params.familia as MaterialFamilySlug;
+const modelSlug = Astro.params.slug as string;
+
+const family = getFamilyMeta(familiaSlug);
+const model = getModelBySlug(familiaSlug, modelSlug)!;
+const primaryImage = model.images[0];
+const hasMultipleImages = model.images.length > 1;
+
+const modelLabel = model.brand
+  ? `${model.name} (${family.name} · ${model.brand})`
+  : `${model.name} (${family.name})`;
+
+const whatsappHref = getWhatsAppUrl(
+  `Hola Dodera Hermanos Marmolería, quisiera consultar por el material ${modelLabel}.`
+);
+---
+
+<MainLayout
+  title={`${model.name} — ${family.name} | Dodera Hermanos Marmolería`}
+  description={`Ficha del material ${model.name} en nuestra colección de ${family.name}${model.brand ? ` (${model.brand})` : ''}. Consultanos por WhatsApp para tu proyecto.`}
+  canonicalPath={`/materiales/${family.slug}/${model.slug}`}
+  ogImage={primaryImage.src}
+  headerTheme="light"
+  activeNav="Catálogo"
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Materiales', path: '/materiales' },
+    { name: family.name, path: `/materiales/${family.slug}` },
+    { name: model.name, path: `/materiales/${family.slug}/${model.slug}` }
+  ]}
+>
+  <div class="md-page">
+    <section class="md-section" aria-labelledby="md-model-title">
+      <div class="container">
+        <!-- Navegación de regreso -->
+        <nav class="md-breadcrumb-bar" aria-label="Ruta de navegación">
+          <a href={`/materiales/${family.slug}`} class="md-back-link">
+            <span aria-hidden="true">←</span>
+            <span>Volver a {family.name}</span>
+          </a>
+
+          <ol class="md-crumbs">
+            <li><a href="/materiales">Materiales</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href={`/materiales/${family.slug}`}>{family.name}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{model.name}</li>
+          </ol>
+        </nav>
+
+        <!-- Ficha Principal: Galería (Izquierda) + Datos y CTA (Derecha) -->
+        <div class="md-grid">
+          <!-- Galería de Fotografías -->
+          <div class="md-gallery" id="materialGallery">
+            <figure class="md-stage">
+              <img
+                id="materialMainImg"
+                src={primaryImage.src}
+                alt={primaryImage.alt}
+                class="md-main-img"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+
+            {
+              hasMultipleImages && (
+                <div class="md-thumbs" role="group" aria-label={`Vistas de ${model.name}`}>
+                  {model.images.map((img, idx) => (
+                    <button
+                      type="button"
+                      class:list={['md-thumb-btn', { 'is-active': idx === 0 }]}
+                      data-gallery-src={img.src}
+                      data-gallery-alt={img.alt}
+                      aria-label={`Ver fotografía ${idx + 1} de ${model.name}`}
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
+                    >
+                      <img
+                        src={img.src}
+                        alt=""
+                        class="md-thumb-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )
+            }
+          </div>
+
+          <!-- Información Editorial del Material -->
+          <div class="md-info">
+            <div class="md-eyebrow-row">
+              <span class="md-eyebrow">{family.name}</span>
+              {
+                model.brand && (
+                  <>
+                    <span class="md-eyebrow-sep" aria-hidden="true">/</span>
+                    <span class="md-eyebrow">{model.brand}</span>
+                  </>
+                )
+              }
+            </div>
+
+            <h1 class="md-title" id="md-model-title">{model.name}</h1>
+
+            <dl class="md-meta-list">
+              <div class="md-meta-row">
+                <dt class="md-meta-key">FAMILIA</dt>
+                <dd class="md-meta-val">{family.name}</dd>
+              </div>
+              {
+                model.brand && (
+                  <div class="md-meta-row">
+                    <dt class="md-meta-key">MARCA</dt>
+                    <dd class="md-meta-val">{model.brand}</dd>
+                  </div>
+                )
+              }
+              <div class="md-meta-row">
+                <dt class="md-meta-key">FOTOGRAFÍAS</dt>
+                <dd class="md-meta-val">
+                  {model.images.length} {model.images.length === 1 ? 'imagen' : 'imágenes'}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="md-actions">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="md-cta-btn"
+              >
+                <svg
+                  class="md-wa-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"></path>
+                  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path>
+                </svg>
+                <span>Consultar por {model.name}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <a href={`/materiales/${family.slug}`} class="md-secondary-link">
+                Ver más modelos de {family.name}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  /* ==========================================================================
+     PLANTILLA REUTILIZABLE DE FICHA DE MATERIAL (/materiales/[familia]/[slug])
+     ========================================================================== */
+  .md-page {
+    --md-bg: #F9F8F5;
+    --md-ink: #1A1A1A;
+    --md-muted: #5C5852;
+    --md-subtle: #78736B;
+    --md-bronze: #773508;
+    --md-bronze-hover: #5E2805;
+    --md-hairline: rgba(26, 26, 26, 0.13);
+
+    background-color: var(--md-bg);
+    color: var(--md-ink);
+  }
+
+  .md-section {
+    padding-top: calc(var(--header-height, 90px) + clamp(2rem, 4vh, 3rem));
+    padding-bottom: clamp(4rem, 7vh, 6rem);
+  }
+
+  /* Barra Superior de Navegación */
+  .md-breadcrumb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: clamp(2rem, 4vh, 3rem);
+    border-bottom: 1px solid var(--md-hairline);
+  }
+
+  .md-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--md-ink);
+    transition: color var(--transition-fast);
+  }
+
+  .md-back-link:hover,
+  .md-back-link:focus-visible {
+    color: var(--md-bronze);
+  }
+
+  .md-crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--md-subtle);
+    margin: 0;
+    padding: 0;
+  }
+
+  .md-crumbs a:hover {
+    color: var(--md-bronze);
+  }
+
+  .md-crumbs [aria-current='page'] {
+    color: var(--md-ink);
+    font-weight: 500;
+  }
+
+  /* Grilla de 2 Columnas */
+  .md-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: start;
+  }
+
+  /* Galería */
+  .md-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .md-stage {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #EAE5DC;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .md-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 220ms ease;
+  }
+
+  .md-thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 120px));
+    gap: 0.75rem;
+  }
+
+  .md-thumb-btn {
+    position: relative;
+    padding: 0;
+    border: 1.5px solid transparent;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: #EAE5DC;
+    cursor: pointer;
+    opacity: 0.68;
+    transition:
+      opacity 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .md-thumb-btn:hover {
+    opacity: 0.92;
+  }
+
+  .md-thumb-btn.is-active {
+    opacity: 1;
+    border-color: var(--md-bronze);
+  }
+
+  .md-thumb-btn:focus-visible {
+    outline: 2px solid var(--md-bronze);
+    outline-offset: 2px;
+  }
+
+  .md-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Columna de Información */
+  .md-info {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.25rem;
+  }
+
+  .md-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .md-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--md-bronze);
+  }
+
+  .md-eyebrow-sep {
+    color: var(--md-subtle);
+    font-size: 0.72rem;
+  }
+
+  .md-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.3vw, 2.95rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--md-ink);
+    margin: 0 0 2rem 0;
+  }
+
+  .md-meta-list {
+    margin: 0 0 2.25rem 0;
+    padding: 0;
+    border-top: 1px solid var(--md-hairline);
+  }
+
+  .md-meta-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--md-hairline);
+  }
+
+  .md-meta-key {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--md-subtle);
+  }
+
+  .md-meta-val {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 400;
+    color: var(--md-ink);
+  }
+
+  .md-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .md-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    background-color: var(--md-bronze);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.95rem 1.9rem;
+    min-height: 52px;
+    border-radius: 9999px;
+    box-shadow: 0 10px 24px -10px rgba(119, 53, 8, 0.42);
+    transition:
+      background-color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .md-cta-btn:hover,
+  .md-cta-btn:focus-visible {
+    background-color: var(--md-bronze-hover);
+    transform: translateY(-1px);
+  }
+
+  .md-cta-btn:focus-visible {
+    outline: 2px solid var(--md-ink);
+    outline-offset: 3px;
+  }
+
+  .md-wa-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .md-secondary-link {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--md-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(26, 26, 26, 0.28);
+    transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  }
+
+  .md-secondary-link:hover,
+  .md-secondary-link:focus-visible {
+    color: var(--md-bronze);
+    text-decoration-color: var(--md-bronze);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .md-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .md-crumbs {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .md-cta-btn {
+      width: 100%;
+    }
+
+    .md-thumbs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

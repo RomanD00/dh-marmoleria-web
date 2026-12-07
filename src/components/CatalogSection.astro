@@ -36,7 +36,7 @@ import { CATALOG_HOME_CARDS, resolveCatalogCardHref } from '../data/catalogos';
                   <img
                     src={card.image}
                     alt={card.imageAlt}
-                    class="card-img"
+                    class:list={['card-img', card.imagePositionClass]}
                     loading="lazy"
                     decoding="async"
                   />

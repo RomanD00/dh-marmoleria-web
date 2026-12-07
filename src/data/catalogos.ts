@@ -19,6 +19,7 @@ export interface CatalogHomeCard {
   title: string;
   image: string;
   imageAlt: string;
+  imagePositionClass?: string;
   href: string;
   publishedHref: string;
   whatsappMessage: string;
@@ -44,8 +45,9 @@ export const CATALOG_HOME_CARDS: CatalogHomeCard[] = [
   {
     num: '01',
     title: 'Materiales',
-    image: '/assets/catalogos/01-materiales.jpg',
-    imageAlt: 'Muestrario de materiales: mármol, granito, cuarzo y sinterizados',
+    image: '/assets/catalogos/01-materiales-home.webp',
+    imageAlt: 'Isla y mesada de cocina en piedra natural y cuarzo oscuro a medida',
+    imagePositionClass: 'card-img-materiales',
     href: getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera conocer el catálogo de Materiales.'),
     publishedHref: '/materiales',
     whatsappMessage: 'Hola Dodera Hermanos Marmolería, quisiera conocer el catálogo de Materiales.',
@@ -54,8 +56,9 @@ export const CATALOG_HOME_CARDS: CatalogHomeCard[] = [
   {
     num: '02',
     title: 'Piletas',
-    image: '/assets/catalogos/02-piletas.jpg',
-    imageAlt: 'Pileta y bacha armada e integrada en mármol con escurridor acanalado',
+    image: '/assets/catalogos/02-piletas-home.webp',
+    imageAlt: 'Pileta doble de acero inoxidable instalada en mesada de piedra natural',
+    imagePositionClass: 'card-img-piletas',
     href: getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera conocer el catálogo de Piletas.'),
     publishedHref: '/piletas-y-bachas',
     whatsappMessage: 'Hola Dodera Hermanos Marmolería, quisiera conocer el catálogo de Piletas.',

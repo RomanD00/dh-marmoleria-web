@@ -659,4 +659,101 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', updateCarouselControls, { passive: true });
     updateCarouselControls();
   }
+
+  // --------------------------------------------------------------------------
+  // 9. REVEAL SUAVE DE ENTRADA — MUESTRARIO DE MATERIALES (100% CSP-SAFE)
+  // --------------------------------------------------------------------------
+  const materialesGrid = document.getElementById('materialesGrid');
+  if (materialesGrid) {
+    const materialCards = Array.from(materialesGrid.querySelectorAll('[data-material-reveal]'));
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window && materialCards.length > 0) {
+      materialesGrid.classList.add('mat-reveal-ready');
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      );
+
+      materialCards.forEach((card) => revealObserver.observe(card));
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 10. FILTRO POR MARCA — SUBPÁGINAS DE MATERIALES (/materiales/[familia])
+  // --------------------------------------------------------------------------
+  const materialBrandFilters = document.getElementById('materialBrandFilters');
+  const materialModelsGrid = document.getElementById('materialModelsGrid');
+  const materialModelsCount = document.getElementById('materialModelsCount');
+
+  if (materialBrandFilters && materialModelsGrid) {
+    const filterButtons = Array.from(
+      materialBrandFilters.querySelectorAll('[data-brand-filter]')
+    );
+    const modelCards = Array.from(materialModelsGrid.querySelectorAll('[data-brand]'));
+
+    const applyBrandFilter = (selectedBrand) => {
+      let visibleCount = 0;
+
+      modelCards.forEach((card) => {
+        const cardBrand = card.getAttribute('data-brand') || '';
+        const shouldShow = selectedBrand === 'all' || cardBrand === selectedBrand;
+        card.hidden = !shouldShow;
+        if (shouldShow) visibleCount += 1;
+      });
+
+      filterButtons.forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-brand-filter') === selectedBrand;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+
+      if (materialModelsCount) {
+        materialModelsCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'modelo' : 'modelos'}`;
+      }
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetBrand = btn.getAttribute('data-brand-filter') || 'all';
+        applyBrandFilter(targetBrand);
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 11. GALERÍA DE MINIATURAS — FICHA DE MATERIAL (/materiales/[familia]/[slug])
+  // --------------------------------------------------------------------------
+  const materialGallery = document.getElementById('materialGallery');
+  const materialMainImg = document.getElementById('materialMainImg');
+
+  if (materialGallery && materialMainImg) {
+    const thumbButtons = Array.from(materialGallery.querySelectorAll('[data-gallery-src]'));
+
+    thumbButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSrc = btn.getAttribute('data-gallery-src');
+        const nextAlt = btn.getAttribute('data-gallery-alt') || '';
+        if (!nextSrc) return;
+
+        materialMainImg.setAttribute('src', nextSrc);
+        materialMainImg.setAttribute('alt', nextAlt);
+
+        thumbButtons.forEach((item) => {
+          const isCurrent = item === btn;
+          item.classList.toggle('is-active', isCurrent);
+          item.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        });
+      });
+    });
+  }
 });

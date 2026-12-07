@@ -8,20 +8,8 @@ import { PILETAS_PRODUCTS } from '../data/piletas';
   <!-- Barra de Filtros Minimalista (aria-pressed) -->
   <BrandFilter />
 
-  <!-- Nota General Única de Demostración (Fuera de la Grilla) -->
-  <div class="container container-wide catalog-note-wrapper">
-    <div class="catalog-provisional-note" role="note">
-      <span class="note-bullet" aria-hidden="true"></span>
-      <p class="note-text">
-        Modelos ilustrativos de referencia para validación visual. El catálogo comercial definitivo de Johnson y Neue se encuentra en proceso de confirmación oficial.
-      </p>
-    </div>
-  </div>
-
-  <!-- Anunciador dinámico para tecnologías de asistencia -->
-  <div class="sr-only" aria-live="polite" aria-atomic="true" id="filterLiveStatus">
-    Mostrando todos los modelos disponibles ({PILETAS_PRODUCTS.length} opciones).
-  </div>
+  <!-- Anunciador dinámico oculto visualmente para tecnologías de asistencia -->
+  <div class="piletas-sr-only" aria-live="polite" aria-atomic="true" id="filterLiveStatus"></div>
 
   <!-- Grilla de Productos de Alta Escala (Contenedor Máximo 1440px) -->
   <div class="container container-wide catalog-container">
@@ -81,6 +69,18 @@ import { PILETAS_PRODUCTS } from '../data/piletas';
     margin: 0;
     line-height: 1.4;
     letter-spacing: 0.02em;
+  }
+
+  .piletas-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .catalog-container {

@@ -30,8 +30,9 @@
   --border-dark: rgba(255, 255, 255, 0.12); /* Líneas divisorias en fondos oscuros */
   --border-subtle: rgba(156, 114, 78, 0.25); /* Bordes sutiles bronce */
 
-  /* Tipografía Editorial */
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  /* Tipografía Arquitectónica Contemporánea (Ruta A: Manrope + Plus Jakarta Sans) */
+  --font-display: 'Manrope', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display);
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Contenedores y Medidas */
@@ -123,12 +124,12 @@ ul, ol {
 }
 
 .section-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.1;
   color: var(--color-text-main);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.028em;
   margin-bottom: 1rem;
 }
 
@@ -140,7 +141,12 @@ ul, ol {
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  color: #FFFFFF;
   transition: opacity var(--transition-fast);
+}
+
+.site-header.header-light .brand-logo {
+  color: #121210;
 }
 
 .brand-logo:hover {
@@ -153,8 +159,8 @@ ul, ol {
 }
 
 .brand-logo-img {
-  width: 114px;
-  height: 72px;
+  width: 126px;
+  height: 80px;
   max-width: 155px;
   object-fit: contain;
   display: block;
@@ -196,11 +202,12 @@ ul, ol {
 }
 
 .footer-logo-img {
-  width: 114px;
-  height: 72px;
+  width: 126px;
+  height: 80px;
   max-width: 100%;
   object-fit: contain;
   display: block;
+  color: #FFFFFF;
 }
 
 /* --------------------------------------------------------------------------
@@ -216,6 +223,11 @@ ul, ol {
   display: flex;
   align-items: center;
   transition: background-color var(--transition-smooth), backdrop-filter var(--transition-smooth);
+}
+
+.site-header.header-solid {
+  background-color: var(--color-bg-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .site-header.scrolled {
@@ -754,6 +766,14 @@ ul, ol {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.catalogo-card-media .card-img-materiales {
+  object-position: 44% 58%;
+}
+
+.catalogo-card-media .card-img-piletas {
+  object-position: 56% 42%;
+}
+
 .catalogo-card:hover .catalogo-card-media .card-img {
   transform: scale(1.04);
 }
@@ -794,11 +814,11 @@ ul, ol {
 }
 
 .card-title {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   font-weight: 500;
   color: #FFFFFF;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 /* Botón Circular con Flecha */
@@ -2124,8 +2144,8 @@ a.legal-link:hover {
   }
 
   .brand-logo-img {
-    width: 82px;
-    height: 52px;
+    width: 96px;
+    height: 60px;
     max-width: 120px;
   }
 
@@ -2514,8 +2534,8 @@ a.legal-link:hover {
   }
 
   .brand-logo-img {
-    width: 70px;
-    height: 44px;
+    width: 82px;
+    height: 52px;
     max-width: 100px;
   }
 
@@ -2570,9 +2590,9 @@ a.legal-link:hover {
   }
 
   .site-header .brand-logo-img {
-    width: 70px;
-    height: 44px;
-    max-width: 78px;
+    width: 82px;
+    height: 52px;
+    max-width: 92px;
   }
 
   .site-header .header-action {

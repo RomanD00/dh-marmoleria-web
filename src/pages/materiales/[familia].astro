@@ -1,0 +1,619 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getWhatsAppUrl } from '../../config/site';
+import {
+  MATERIAL_FAMILY_SLUGS,
+  getFamilyMeta,
+  getModelsByFamily,
+  getAvailableBrandsForFamily,
+  getModelHref,
+  type MaterialFamilySlug
+} from '../../data/materiales-catalogo';
+
+export function getStaticPaths() {
+  return MATERIAL_FAMILY_SLUGS.map((familia) => ({
+    params: { familia }
+  }));
+}
+
+const familiaSlug = Astro.params.familia as MaterialFamilySlug;
+const family = getFamilyMeta(familiaSlug);
+const models = getModelsByFamily(familiaSlug);
+const availableBrands = getAvailableBrandsForFamily(familiaSlug);
+const showBrandFilter = family.hasBrandFilter && availableBrands.length > 0;
+
+const familyConsultHref = getWhatsAppUrl(
+  `Hola Dodera Hermanos Marmolería, quisiera consultar por opciones de ${family.name} para mi proyecto.`
+);
+---
+
+<MainLayout
+  title={`${family.name} | Catálogo de Materiales — Dodera Hermanos Marmolería`}
+  description={family.description}
+  canonicalPath={`/materiales/${family.slug}`}
+  ogImage={family.ogImage}
+  headerTheme="light"
+  activeNav="Catálogo"
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Materiales', path: '/materiales' },
+    { name: family.name, path: `/materiales/${family.slug}` }
+  ]}
+>
+  <div class="mf-page">
+    <!-- Hero Compacto de Familia -->
+    <section class="mf-hero" aria-labelledby="mf-hero-title">
+      <div class="container">
+        <a href="/materiales" class="mf-back-link">
+          <span aria-hidden="true">←</span>
+          <span>Volver a Materiales</span>
+        </a>
+
+        <div class="mf-eyebrow-row">
+          <span class="mf-eyebrow">{family.eyebrow}</span>
+          <span class="mf-eyebrow-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="mf-hero-row">
+          <h1 class="mf-hero-title" id="mf-hero-title">{family.name}</h1>
+          <p class="mf-hero-desc">{family.description}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtros por Marca (solo Cuarzo y Sinterizados, únicamente marcas con modelos) -->
+    {
+      showBrandFilter && (
+        <section class="mf-filters-section" aria-label={`Filtrar ${family.name} por marca`}>
+          <div class="container">
+            <div class="mf-filters-bar">
+              <div
+                class="mf-filter-group"
+                id="materialBrandFilters"
+                role="group"
+                aria-label="Marcas disponibles"
+              >
+                <button
+                  type="button"
+                  class="mf-filter-btn is-active"
+                  data-brand-filter="all"
+                  aria-pressed="true"
+                >
+                  Todas
+                </button>
+                {availableBrands.map((brand) => (
+                  <button
+                    type="button"
+                    class="mf-filter-btn"
+                    data-brand-filter={brand}
+                    aria-pressed="false"
+                  >
+                    {brand}
+                  </button>
+                ))}
+              </div>
+
+              <p class="mf-count" id="materialModelsCount" aria-live="polite">
+                {models.length} {models.length === 1 ? 'modelo' : 'modelos'}
+              </p>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Grilla Editorial de Modelos -->
+    <section class="mf-grid-section" aria-label={`Modelos de ${family.name}`}>
+      <div class="container">
+        <div class="mf-grid" id="materialModelsGrid">
+          {
+            models.map((model, idx) => {
+              const primaryImg = model.images[0];
+              const secondaryImg = model.images[1];
+              return (
+                <article
+                  class:list={['mf-card', { 'has-secondary': Boolean(secondaryImg) }]}
+                  data-brand={model.brand || ''}
+                >
+                  <a
+                    href={getModelHref(model)}
+                    class="mf-card-link"
+                    aria-label={`Ver ficha de ${model.name}${model.brand ? ` (${model.brand})` : ''}`}
+                  >
+                    <div class="mf-media">
+                      <img
+                        src={primaryImg.src}
+                        alt={primaryImg.alt}
+                        class="mf-img mf-img-primary"
+                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                      {secondaryImg && (
+                        <img
+                          src={secondaryImg.src}
+                          alt={secondaryImg.alt}
+                          class="mf-img mf-img-secondary"
+                          loading="lazy"
+                          decoding="async"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+
+                    <div class="mf-card-footer">
+                      <div class="mf-card-info">
+                        {model.brand && <span class="mf-card-brand">{model.brand}</span>}
+                        <h2 class="mf-card-name">{model.name}</h2>
+                      </div>
+
+                      <span class="mf-card-arrow" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.65"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <line x1="7" y1="17" x2="17" y2="7"></line>
+                          <polyline points="8 7 17 7 17 16"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre de Asesoramiento Directo -->
+    <section class="mf-consult" aria-label="Asesoramiento personalizado">
+      <div class="container">
+        <div class="mf-consult-bar">
+          <div class="mf-consult-copy">
+            <p class="mf-consult-eyebrow">ASESORAMIENTO DE TALLER</p>
+            <h2 class="mf-consult-title">¿Buscás un tono o placa específica en {family.name}?</h2>
+          </div>
+
+          <a
+            href={familyConsultHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mf-consult-cta"
+          >
+            <svg
+              class="mf-wa-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"></path>
+              <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path>
+            </svg>
+            <span>Consultar por WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  /* ==========================================================================
+     PLANTILLA REUTILIZABLE DE FAMILIA DE MATERIALES (/materiales/[familia])
+     Identidad arquitectónica DH: crema #F9F8F5, charcoal #1A1A1A, bronce #773508
+     ========================================================================== */
+  .mf-page {
+    --mf-bg: #F9F8F5;
+    --mf-ink: #1A1A1A;
+    --mf-muted: #5C5852;
+    --mf-subtle: #78736B;
+    --mf-bronze: #773508;
+    --mf-bronze-hover: #5E2805;
+    --mf-hairline: rgba(26, 26, 26, 0.13);
+
+    background-color: var(--mf-bg);
+    color: var(--mf-ink);
+  }
+
+  /* 1. Hero Compacto */
+  .mf-hero {
+    padding-top: calc(var(--header-height, 90px) + clamp(2rem, 4vh, 3rem));
+    padding-bottom: clamp(1.75rem, 3.5vh, 2.5rem);
+  }
+
+  .mf-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--mf-muted);
+    margin-bottom: 1.5rem;
+    transition: color var(--transition-fast);
+  }
+
+  .mf-back-link:hover,
+  .mf-back-link:focus-visible {
+    color: var(--mf-bronze);
+  }
+
+  .mf-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .mf-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mf-bronze);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mf-eyebrow-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: var(--mf-hairline);
+  }
+
+  .mf-hero-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3.5vw, 3rem);
+    align-items: end;
+  }
+
+  .mf-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--mf-ink);
+    margin: 0;
+  }
+
+  .mf-hero-desc {
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--mf-muted);
+    margin: 0;
+    max-width: 480px;
+    justify-self: end;
+  }
+
+  /* 2. Filtros por Marca */
+  .mf-filters-section {
+    padding-bottom: 1.75rem;
+  }
+
+  .mf-filters-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--mf-hairline);
+    border-bottom: 1px solid var(--mf-hairline);
+  }
+
+  .mf-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mf-filter-btn {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--mf-ink);
+    background-color: transparent;
+    border: 1px solid rgba(26, 26, 26, 0.22);
+    border-radius: 4px;
+    padding: 0.52rem 1.05rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .mf-filter-btn:hover {
+    border-color: var(--mf-ink);
+    background-color: rgba(26, 26, 26, 0.04);
+  }
+
+  .mf-filter-btn.is-active {
+    background-color: #121210;
+    border-color: #121210;
+    color: #FFFFFF;
+  }
+
+  .mf-filter-btn:focus-visible {
+    outline: 2px solid var(--mf-bronze);
+    outline-offset: 2px;
+  }
+
+  .mf-count {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mf-subtle);
+    margin: 0;
+  }
+
+  /* 3. Grilla Editorial de Modelos */
+  .mf-grid-section {
+    padding-top: 0.5rem;
+    padding-bottom: clamp(3rem, 6vh, 4.75rem);
+  }
+
+  .mf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.4vw, 34px);
+    row-gap: clamp(28px, 3.4vw, 44px);
+  }
+
+  .mf-card[hidden] {
+    display: none;
+  }
+
+  .mf-card-link {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .mf-card-link:focus-visible {
+    outline: 2px solid var(--mf-bronze);
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+
+  .mf-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #EAE5DC;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mf-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition:
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mf-img-secondary {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mf-card-link:hover .mf-img-primary,
+    .mf-card-link:focus-visible .mf-img-primary {
+      transform: scale(1.035);
+    }
+
+    .mf-card.has-secondary .mf-card-link:hover .mf-img-secondary,
+    .mf-card.has-secondary .mf-card-link:focus-visible .mf-img-secondary {
+      opacity: 1;
+      transform: scale(1.035);
+    }
+  }
+
+  .mf-card-footer {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 0 1.05rem;
+    border-bottom: 1px solid var(--mf-hairline);
+  }
+
+  .mf-card-footer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--mf-bronze);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mf-card-link:hover .mf-card-footer::after,
+  .mf-card-link:focus-visible .mf-card-footer::after {
+    transform: scaleX(1);
+  }
+
+  .mf-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .mf-card-brand {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mf-bronze);
+    line-height: 1.2;
+  }
+
+  .mf-card-name {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--mf-ink);
+    margin: 0;
+    transition: color 220ms ease;
+  }
+
+  .mf-card-link:hover .mf-card-name,
+  .mf-card-link:focus-visible .mf-card-name {
+    color: var(--mf-bronze);
+  }
+
+  .mf-card-arrow {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mf-bronze);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mf-card-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mf-card-link:hover .mf-card-arrow,
+  .mf-card-link:focus-visible .mf-card-arrow {
+    transform: translate(4px, -4px);
+  }
+
+  /* 4. Banda de Consulta */
+  .mf-consult {
+    padding-bottom: clamp(3.5rem, 6vh, 5rem);
+  }
+
+  .mf-consult-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--mf-hairline);
+  }
+
+  .mf-consult-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mf-bronze);
+    margin: 0 0 0.4rem 0;
+  }
+
+  .mf-consult-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--mf-ink);
+    margin: 0;
+  }
+
+  .mf-consult-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--mf-bronze);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.85rem 1.65rem;
+    border-radius: 9999px;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .mf-consult-cta:hover,
+  .mf-consult-cta:focus-visible {
+    background-color: var(--mf-bronze-hover);
+    transform: translateY(-1px);
+  }
+
+  .mf-wa-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .mf-hero-row {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .mf-hero-desc {
+      justify-self: start;
+    }
+
+    .mf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .mf-grid {
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+    }
+
+    .mf-consult-cta {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mf-img,
+    .mf-card-footer::after,
+    .mf-card-arrow {
+      transition: none !important;
+    }
+
+    .mf-card-link:hover .mf-img-primary,
+    .mf-card.has-secondary .mf-card-link:hover .mf-img-secondary,
+    .mf-card-link:hover .mf-card-arrow {
+      transform: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: className = 'brand-logo-img' } = Astro.props;
+---
+
+<svg
+  class:list={['dh-brand-svg', className]}
+  width="126"
+  height="80"
+  viewBox="0 0 1092 689"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Dodera Hermanos Marmolería"
+>
+  <g fill="currentColor">
+    <!-- Monograma oficial DH (trazado vectorial exacto del original) -->
+    <path d="M11 10L243 10L299 17L351 33L384 50L408 67L426 83L426 85L437 95L437 97L451 113L463 132L481 173L488 198L494 235L368 236L363 176L354 131L343 100L334 83L324 69L309 54L299 47L282 38L268 33L227 26L173 26L173 236L53 236L52 50L48 40L38 29L26 23L12 19Z" />
+    <path d="M564 10L767 10L767 18L746 26L737 32L732 38L728 48L727 236L606 236L605 50L601 39L594 31L583 25L565 19Z" />
+    <path d="M877 10L1081 10L1080 19L1062 25L1050 32L1044 39L1040 49L1039 236L918 236L917 48L913 38L907 31L899 26L877 18Z" />
+    <path d="M52 494L173 494L173 522L222 522L249 519L283 509L297 502L307 494L382 495L354 510L326 521L297 529L264 535L229 538L11 538L12 529L28 524L44 513L50 503Z" />
+    <path d="M605 494L728 494L730 504L734 511L746 522L767 530L767 538L564 538L565 529L585 522L599 512L602 507Z" />
+    <path d="M917 494L1040 494L1042 505L1047 513L1060 522L1080 529L1081 538L877 538L877 530L893 525L903 520L911 513L917 500Z" />
+  </g>
+
+  <!-- Tipografía vectorial renderizada nítidamente con ajuste óptico para tamaño web -->
+  <text
+    x="546"
+    y="344"
+    text-anchor="middle"
+    fill="currentColor"
+    class="dh-svg-wordmark"
+  >DODERA</text>
+  <text
+    x="546"
+    y="442"
+    text-anchor="middle"
+    fill="currentColor"
+    class="dh-svg-wordmark"
+  >HERMANOS</text>
+  <text
+    x="546"
+    y="666"
+    text-anchor="middle"
+    fill="currentColor"
+    class="dh-svg-subtitle"
+  >MARMOLERIA</text>
+</svg>
+
+<style>
+  .dh-brand-svg {
+    display: block;
+    shape-rendering: geometricPrecision;
+    text-rendering: geometricPrecision;
+  }
+
+  .dh-svg-wordmark {
+    font-family: var(--font-sans);
+    font-size: 68px;
+    font-weight: 600;
+    letter-spacing: 0.44em;
+  }
+
+  .dh-svg-subtitle {
+    font-family: var(--font-sans);
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: 0.52em;
+  }
+</style>

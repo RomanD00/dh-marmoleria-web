@@ -2,81 +2,99 @@
  * ==========================================================================
  * CATÁLOGO DE MATERIALES — 4 FAMILIAS DE SUPERFICIES
  * Dodera Hermanos Marmolería (DH Mármoles)
+ *
+ * Rutas específicas pendientes de desarrollo futuro:
+ * - /materiales/granito
+ * - /materiales/cuarzo
+ * - /materiales/sinterizados
+ * - /materiales/marmol
+ * Mientras tanto, `href` conserva la consulta funcional directa por WhatsApp
+ * sin generar enlaces rotos (404).
  * ==========================================================================
  */
 
 import { getWhatsAppUrl } from '../config/site';
 
 /**
- * Flag global para la beta privada: las fotografías actuales de materiales y el hero
- * son imágenes de referencia/ilustrativas pendientes de curación definitiva con obra propia.
+ * Flag global para la beta privada: las fotografías actuales son ilustrativas
+ * hasta incorporar el muestrario definitivo de placas del Drive.
  */
 export const MATERIALES_MEDIA_IS_PROVISIONAL = true;
 
 export interface MaterialFamily {
-  id: string;
-  num: string;
+  id: 'granito' | 'cuarzo' | 'sinterizados' | 'marmol';
+  code: string;
   name: string;
-  subtitle: string;
-  image: string;
-  imageAlt: string;
-  whatsappUrl: string;
-  isProvisionalPhoto?: boolean;
+  exploreLabel: string;
+  referenceNote: string;
+  primaryImage: string;
+  detailImage?: string;
+  alt: string;
+  detailAlt?: string;
+  href: string;
+  pendingRoute: string;
+  isProvisional: boolean;
 }
 
 export const MATERIALES_HERO_CONTENT = {
-  eyebrow: '01 / CATÁLOGO DE MATERIALES',
+  eyebrow: 'CATÁLOGO / MATERIALES',
   title: 'El carácter de cada material.',
-  description: 'Explorá nuestras cuatro familias: granito, cuarzo, sinterizados y mármol.',
-  image: '/assets/materiales/hero-materiales.jpg',
-  imageAlt: 'Corte arquitectónico de piedra travertino natural en taller',
-  isProvisionalPhoto: true
+  description: 'Explorá nuestras cuatro familias: granito, cuarzo, sinterizados y mármol.'
 } as const;
+
+export const MATERIALES_PROVISIONAL_NOTICE =
+  'Imágenes ilustrativas de referencia. El catálogo completo de placas y modelos se incorporará próximamente.';
 
 export const MATERIALES_FAMILIES: MaterialFamily[] = [
   {
     id: 'granito',
-    num: '01',
+    code: 'M / 01',
     name: 'GRANITO',
-    subtitle: 'RESISTENCIA NATURAL',
-    image: '/assets/materiales/01-granito.jpg',
-    imageAlt: 'Mesada e isla en Granito natural macizo con encuentro a inglete',
-    whatsappUrl: getWhatsAppUrl(
-      'Hola Dodera Hermanos Marmolería, quisiera consultar por opciones de Granito para mi proyecto.'
-    )
+    exploreLabel: 'EXPLORAR GRANITO',
+    referenceNote: '24 modelos',
+    primaryImage: '/assets/materiales/01-granito.jpg',
+    alt: 'Muestra arquitectónica de granito natural macizo con canto pulido',
+    href: '/materiales/granito',
+    pendingRoute: '/materiales/granito',
+    isProvisional: true
   },
   {
     id: 'cuarzo',
-    num: '02',
+    code: 'M / 02',
     name: 'CUARZO',
-    subtitle: 'ESTÉTICA Y DURABILIDAD',
-    image: '/assets/materiales/02-cuarzo.jpg',
-    imageAlt: 'Mesada de cocina en Cuarzo de ingeniería con textura uniforme y luminosa',
-    whatsappUrl: getWhatsAppUrl(
-      'Hola Dodera Hermanos Marmolería, quisiera consultar por opciones de Cuarzo para mi proyecto.'
-    )
+    exploreLabel: 'EXPLORAR CUARZO',
+    referenceNote: '88 modelos',
+    primaryImage: '/assets/materiales/02-cuarzo.jpg',
+    alt: 'Muestra arquitectónica de cuarzo de ingeniería con terminación uniforme',
+    href: '/materiales/cuarzo',
+    pendingRoute: '/materiales/cuarzo',
+    isProvisional: true
   },
   {
     id: 'sinterizados',
-    num: '03',
+    code: 'M / 03',
     name: 'SINTERIZADOS',
-    subtitle: 'TECNOLOGÍA DE ALTO RENDIMIENTO',
-    image: '/assets/materiales/03-sinterizados.jpg',
-    imageAlt: 'Volumen monolítico en piedra Sinterizada oscura de ultra compactación',
-    whatsappUrl: getWhatsAppUrl(
-      'Hola Dodera Hermanos Marmolería, quisiera consultar por Superficies Sinterizadas para mi proyecto.'
-    )
+    exploreLabel: 'EXPLORAR SINTERIZADOS',
+    referenceNote: '103 modelos',
+    primaryImage: '/assets/materiales/03-sinterizados.jpg',
+    alt: 'Muestra arquitectónica de superficie sinterizada de alto rendimiento',
+    href: '/materiales/sinterizados',
+    pendingRoute: '/materiales/sinterizados',
+    isProvisional: true
   },
   {
     id: 'marmol',
-    num: '04',
+    code: 'M / 04',
     name: 'MÁRMOL',
-    subtitle: 'ELEGANCIA ATEMPORAL',
-    image: '/assets/materiales/04-marmol.jpg',
-    imageAlt: 'Revestimiento y mesada en Mármol natural con vetas orgánicas seleccionadas',
-    whatsappUrl: getWhatsAppUrl(
-      'Hola Dodera Hermanos Marmolería, quisiera consultar por opciones de Mármol para mi proyecto.'
-    )
+    exploreLabel: 'EXPLORAR MÁRMOL',
+    referenceNote: '32 modelos',
+    primaryImage: '/assets/materiales/04-marmol.jpg',
+    detailImage: '/assets/hero/hero-obra-alternativa.jpg',
+    alt: 'Muestra arquitectónica de mármol natural con vetas orgánicas seleccionadas',
+    detailAlt: 'Aplicación de mármol natural veteado en isla central de gran formato',
+    href: '/materiales/marmol',
+    pendingRoute: '/materiales/marmol',
+    isProvisional: true
   }
 ];
 

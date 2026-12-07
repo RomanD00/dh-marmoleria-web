@@ -16,11 +16,9 @@ const { product, index } = Astro.props;
   id={`product-${product.id}`}
 >
   <a
-    href={product.whatsappUrl}
-    target="_blank"
-    rel="noopener noreferrer"
+    href={`/piletas-y-bachas/${product.id}`}
     class="product-card-link"
-    aria-label={`Consultar por ${product.name} (${product.brandLabel})`}
+    aria-label={`Ver ficha de ${product.name} (${product.brandLabel})`}
   >
     <!-- Fotografía / Esquema Técnico del Producto -->
     <div class="product-card-media">
@@ -115,12 +113,12 @@ const { product, index } = Astro.props;
     outline-offset: 3px;
   }
 
-  /* MEDIA / FOTOGRAFÍA / ESQUEMA TÉCNICO */
+  /* MEDIA / FOTOGRAFÍA DEL PRODUCTO (sin recorte superior/inferior) */
   .product-card-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    background-color: #F6F3ED;
+    aspect-ratio: 1 / 1;
+    background-color: #FFFFFF;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -130,7 +128,7 @@ const { product, index } = Astro.props;
   .product-card-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
@@ -163,12 +161,12 @@ const { product, index } = Astro.props;
   }
 
   .product-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
     font-weight: 500;
     color: #706E6B;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
   }
 
   .product-divider {
@@ -188,14 +186,13 @@ const { product, index } = Astro.props;
   }
 
   .product-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     color: #121210;
-    margin: 0 0 2px 0;
+    margin: 0 0 3px 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

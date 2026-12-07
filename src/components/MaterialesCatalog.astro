@@ -1,204 +1,230 @@
 ---
-import { MATERIALES_HERO_CONTENT, MATERIALES_FAMILIES } from '../data/materiales';
+import {
+  MATERIALES_HERO_CONTENT,
+  MATERIALES_FAMILIES,
+  MATERIALES_PROVISIONAL_NOTICE
+} from '../data/materiales';
 ---
 
-<!-- Hero Editorial de Materiales -->
-<section class="materiales-hero" aria-labelledby="materiales-hero-title">
-  <div class="container container-wide materiales-hero-container">
-    <div class="materiales-hero-text">
-      <div class="materiales-eyebrow-row">
-        <span class="materiales-eyebrow-rule" aria-hidden="true"></span>
-        <span class="materiales-eyebrow">{MATERIALES_HERO_CONTENT.eyebrow}</span>
+<div class="mat-page">
+  <!-- Hero Compacto Editorial (alineado a la izquierda, protagonista en las 4 muestras) -->
+  <section class="mat-hero" aria-labelledby="materiales-hero-title">
+    <div class="container">
+      <div class="mat-eyebrow-row">
+        <span class="mat-eyebrow">{MATERIALES_HERO_CONTENT.eyebrow}</span>
+        <span class="mat-eyebrow-line" aria-hidden="true"></span>
       </div>
 
-      <h1 class="materiales-hero-title" id="materiales-hero-title">
-        El carácter de<br />cada material.
+      <h1 class="mat-hero-title" id="materiales-hero-title">
+        {MATERIALES_HERO_CONTENT.title}
       </h1>
 
-      <p class="materiales-hero-desc">
+      <p class="mat-hero-desc">
         {MATERIALES_HERO_CONTENT.description}
       </p>
     </div>
+  </section>
 
-    <div class="materiales-hero-visual">
-      <div class="materiales-arch-wrapper">
-        <img
-          src={MATERIALES_HERO_CONTENT.image}
-          alt={MATERIALES_HERO_CONTENT.imageAlt}
-          class="materiales-arch-img"
-          width="1041"
-          height="627"
-          fetchpriority="high"
-          decoding="async"
-        />
+  <!-- Muestrario Digital 2x2 de las 4 Familias -->
+  <section class="mat-catalog" aria-label="Familias de materiales">
+    <div class="container">
+      <div class="mat-grid" id="materialesGrid">
+        {
+          MATERIALES_FAMILIES.map((item, index) => {
+            const isExternal = item.href.startsWith('http');
+            const hasDetail = Boolean(item.detailImage);
+            return (
+              <article
+                class:list={['mat-card', `mat-stagger-${index + 1}`, { 'has-detail': hasDetail }]}
+                data-material-reveal
+              >
+                <a
+                  href={item.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class="mat-card-link"
+                  aria-label={`${item.exploreLabel} — ${item.code}`}
+                >
+                  <div class="mat-media">
+                    <img
+                      src={item.primaryImage}
+                      alt={item.alt}
+                      class="mat-img mat-img-primary"
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      width="927"
+                      height="600"
+                    />
+                    {
+                      item.detailImage && (
+                        <img
+                          src={item.detailImage}
+                          alt={item.detailAlt || item.alt}
+                          class="mat-img mat-img-detail"
+                          loading="lazy"
+                          decoding="async"
+                          width="982"
+                          height="690"
+                          aria-hidden="true"
+                        />
+                      )
+                    }
+                    <div class="mat-explore-cue" aria-hidden="true">
+                      <span class="mat-explore-text">{item.exploreLabel}</span>
+                    </div>
+                  </div>
+
+                  <div class="mat-meta">
+                    <div class="mat-meta-left">
+                      <h2 class="mat-name">{item.name}</h2>
+                      <p class="mat-sub">
+                        <span class="mat-code">{item.code}</span>
+                        <span class="mat-sep" aria-hidden="true">·</span>
+                        <span>{item.referenceNote}</span>
+                      </p>
+                    </div>
+
+                    <span class="mat-arrow" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="8 7 17 7 17 16"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+              </article>
+            );
+          })
+        }
       </div>
+
+      <p class="mat-provisional-note">{MATERIALES_PROVISIONAL_NOTICE}</p>
     </div>
-  </div>
-</section>
-
-<!-- Grilla 2x2 de las 4 Familias de Materiales -->
-<section class="materiales-catalog-section" aria-label="Familias de materiales">
-  <div class="container container-wide">
-    <div class="materiales-grid">
-      {
-        MATERIALES_FAMILIES.map((item, index) => (
-          <article class="material-card">
-            <a
-              href={item.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="material-card-link"
-              aria-label={`Consultar por ${item.name} (${item.subtitle})`}
-            >
-              <div class="material-card-media">
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  class="material-card-img"
-                  loading={index < 2 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  width="927"
-                  height="600"
-                />
-              </div>
-
-              <div class="material-card-footer">
-                <span class="material-num" aria-hidden="true">{item.num}</span>
-
-                <span class="material-divider" aria-hidden="true"></span>
-
-                <div class="material-info">
-                  <h2 class="material-title">{item.name}</h2>
-                  <p class="material-subtitle">{item.subtitle}</p>
-                </div>
-
-                <span class="material-arrow-btn" aria-hidden="true">
-                  <svg
-                    class="material-arrow-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="13 6 19 12 13 18"></polyline>
-                  </svg>
-                </span>
-              </div>
-            </a>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <style>
-  .materiales-hero {
-    background-color: var(--color-bg-warm, #F9F8F5);
-    padding-top: calc(var(--header-height, 90px) + 20px);
-    padding-bottom: 28px;
-    position: relative;
-    overflow: hidden;
+  /* ==========================================================================
+     CATÁLOGO DE MATERIALES — MUESTRARIO ARQUITECTÓNICO DIGITAL
+     Fondo crema cálido (#F9F8F5), charcoal (#1A1A1A), bronce (#773508).
+     100% CSP-safe (sin estilos inline), Manrope + Plus Jakarta Sans.
+     ========================================================================== */
+  .mat-page {
+    --mt-bg: #F9F8F5;
+    --mt-ink: #1A1A1A;
+    --mt-muted: #5C5852;
+    --mt-subtle: #78736B;
+    --mt-bronze: #773508;
+    --mt-hairline: rgba(26, 26, 26, 0.14);
+
+    background-color: var(--mt-bg);
+    color: var(--mt-ink);
   }
 
-  .materiales-hero-container {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    align-items: end;
-    gap: 32px;
+  /* --------------------------------------------------------------------------
+     1. Hero Compacto Editorial
+     -------------------------------------------------------------------------- */
+  .mat-hero {
+    padding-top: calc(var(--header-height, 90px) + clamp(2.25rem, 4.5vh, 3.5rem));
+    padding-bottom: clamp(2rem, 4vh, 3rem);
   }
 
-  .materiales-hero-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-bottom: 18px;
-    max-width: 500px;
-  }
-
-  .materiales-eyebrow-row {
+  .mat-eyebrow-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.25rem, 2.4vh, 1.85rem);
   }
 
-  .materiales-eyebrow-rule {
-    display: inline-block;
-    width: 38px;
-    height: 1.5px;
-    background-color: #8B5E3C;
+  .mat-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mt-bronze);
+    white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .materiales-eyebrow {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: #2B2927;
+  .mat-eyebrow-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: var(--mt-hairline);
   }
 
-  .materiales-hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.75rem, 4.6vw, 4.15rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    color: #121210;
-    margin: 0 0 22px 0;
+  .mat-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.7vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--mt-ink);
+    margin: 0 0 0.85rem 0;
   }
 
-  .materiales-hero-desc {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.02rem;
-    line-height: 1.56;
-    color: #3A3835;
+  .mat-hero-desc {
+    font-family: var(--font-sans);
+    font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--mt-muted);
     margin: 0;
-    max-width: 420px;
+    max-width: 580px;
   }
 
-  .materiales-hero-visual {
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-    width: 100%;
+  /* --------------------------------------------------------------------------
+     2. Grilla 2x2 de Muestras
+     -------------------------------------------------------------------------- */
+  .mat-catalog {
+    padding-bottom: clamp(2.5rem, 5vh, 3.75rem);
   }
 
-  .materiales-arch-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 680px;
-    aspect-ratio: 347 / 209;
-    overflow: hidden;
-  }
-
-  .materiales-arch-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right bottom;
-    display: block;
-  }
-
-  /* Grilla 2x2 */
-  .materiales-catalog-section {
-    background-color: var(--color-bg-warm, #F9F8F5);
-    padding: 8px 0 16px 0;
-  }
-
-  .materiales-grid {
+  .mat-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: clamp(24px, 2.5vw, 36px);
-    row-gap: clamp(28px, 3vw, 42px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 2.8vw, 40px);
+    row-gap: clamp(32px, 3.8vw, 48px);
   }
 
-  .material-card-link {
+  /* Reveal suave de entrada (progresivo: visible por defecto sin JS) */
+  .mat-grid.mat-reveal-ready .mat-card {
+    opacity: 0;
+    transform: translateY(15px);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mat-grid.mat-reveal-ready .mat-card.mat-stagger-1 {
+    transition-delay: 0ms;
+  }
+
+  .mat-grid.mat-reveal-ready .mat-card.mat-stagger-2 {
+    transition-delay: 85ms;
+  }
+
+  .mat-grid.mat-reveal-ready .mat-card.mat-stagger-3 {
+    transition-delay: 170ms;
+  }
+
+  .mat-grid.mat-reveal-ready .mat-card.mat-stagger-4 {
+    transition-delay: 255ms;
+  }
+
+  .mat-grid.mat-reveal-ready .mat-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mat-card-link {
     display: flex;
     flex-direction: column;
     color: inherit;
@@ -206,144 +232,286 @@ import { MATERIALES_HERO_CONTENT, MATERIALES_FAMILIES } from '../data/materiales
     outline: none;
   }
 
-  .material-card-link:focus-visible {
-    outline: 2px solid var(--color-terracotta, #773508);
+  .mat-card-link:focus-visible {
+    outline: 2px solid var(--mt-bronze);
     outline-offset: 6px;
+    border-radius: 2px;
   }
 
-  .material-card-media {
+  /* --------------------------------------------------------------------------
+     3. Fotografía + Microinteracción de Exploración de Piedra
+     -------------------------------------------------------------------------- */
+  .mat-media {
+    position: relative;
     width: 100%;
-    aspect-ratio: 309 / 200;
+    aspect-ratio: 16 / 10;
     background-color: #EAE5DC;
+    border-radius: 2px;
     overflow: hidden;
   }
 
-  .material-card-img {
+  .mat-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 460ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .material-card-link:hover .material-card-img {
-    transform: scale(1.03);
+  .mat-img-detail {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
   }
 
-  .material-card-footer {
+  /* Micro-etiqueta discreta "EXPLORAR [MATERIAL]" */
+  .mat-explore-cue {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.5rem 1.25rem 0.95rem;
+    background: linear-gradient(
+      to top,
+      rgba(20, 19, 18, 0.56) 0%,
+      rgba(20, 19, 18, 0.14) 55%,
+      transparent 100%
+    );
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .mat-explore-text {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #F9F8F5;
+  }
+
+  /* Hover & Focus-visible: zoom suave 1.035 + crossfade si existe detailImage */
+  @media (hover: hover) and (pointer: fine) {
+    .mat-card-link:hover .mat-img-primary,
+    .mat-card-link:focus-visible .mat-img-primary {
+      transform: scale(1.035);
+    }
+
+    .mat-card.has-detail .mat-card-link:hover .mat-img-detail,
+    .mat-card.has-detail .mat-card-link:focus-visible .mat-img-detail {
+      opacity: 1;
+      transform: scale(1.035);
+    }
+
+    .mat-card-link:hover .mat-explore-cue,
+    .mat-card-link:focus-visible .mat-explore-cue {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* También activamos el feedback limpio al enfocar con teclado en cualquier dispositivo */
+  .mat-card-link:focus-visible .mat-img-primary {
+    transform: scale(1.035);
+  }
+
+  .mat-card.has-detail .mat-card-link:focus-visible .mat-img-detail {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+
+  .mat-card-link:focus-visible .mat-explore-cue {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Pie Editorial de Tarjeta (Nombre + M/01 + Flecha Diagonal)
+     -------------------------------------------------------------------------- */
+  .mat-meta {
     position: relative;
     display: flex;
-    align-items: center;
-    padding: 18px 2px 20px 2px;
-    border-bottom: 1px solid rgba(18, 18, 16, 0.14);
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 0 1.15rem;
+    border-bottom: 1px solid var(--mt-hairline);
   }
 
-  .material-card-footer::after {
+  .mat-meta::after {
     content: '';
     position: absolute;
     left: 0;
     bottom: -1px;
     width: 100%;
-    height: 2px;
-    background-color: #8B5E3C;
+    height: 1.5px;
+    background-color: var(--mt-bronze);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .material-card-link:hover .material-card-footer::after,
-  .material-card-link:focus-visible .material-card-footer::after {
+  .mat-card-link:hover .mat-meta::after,
+  .mat-card-link:focus-visible .mat-meta::after {
     transform: scaleX(1);
   }
 
-  .material-num {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: #8B5E3C;
-    padding-right: 16px;
-    flex-shrink: 0;
-  }
-
-  .material-divider {
-    width: 1px;
-    height: 38px;
-    background-color: rgba(18, 18, 16, 0.16);
-    margin-right: 18px;
-    flex-shrink: 0;
-  }
-
-  .material-info {
-    flex: 1;
+  .mat-meta-left {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.3rem;
+    min-width: 0;
   }
 
-  .material-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.7rem, 2.2vw, 2.15rem);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    color: #121210;
-    margin: 0;
-    transition: color 0.25s ease;
-  }
-
-  .material-card-link:hover .material-title {
-    color: #773508;
-  }
-
-  .material-subtitle {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.6875rem;
+  .mat-name {
+    font-family: var(--font-display);
+    font-size: clamp(0.98rem, 1.15vw, 1.12rem);
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.16em;
+    line-height: 1.25;
     text-transform: uppercase;
-    color: #4A4845;
+    color: var(--mt-ink);
     margin: 0;
+    transition: color 240ms ease;
   }
 
-  .material-arrow-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+  .mat-card-link:hover .mat-name,
+  .mat-card-link:focus-visible .mat-name {
+    color: var(--mt-bronze);
+  }
+
+  .mat-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--mt-subtle);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .mat-code {
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--mt-bronze);
+    font-size: 0.72rem;
+  }
+
+  .mat-sep {
+    opacity: 0.5;
+  }
+
+  .mat-arrow {
+    width: 22px;
+    height: 22px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #121210;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      transform 0.25s ease;
+    color: var(--mt-bronze);
     flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .material-card-link:hover .material-arrow-btn {
-    background-color: #8B5E3C;
-    color: #FFFFFF;
+  .mat-arrow svg {
+    width: 20px;
+    height: 20px;
   }
 
-  .material-arrow-icon {
-    width: 18px;
-    height: 18px;
+  .mat-card-link:hover .mat-arrow,
+  .mat-card-link:focus-visible .mat-arrow {
+    transform: translate(4px, -4px);
   }
 
-  @media (max-width: 992px) {
-    .materiales-hero-container {
-      grid-template-columns: 1fr;
-    }
-
-    .materiales-arch-wrapper {
-      max-width: 540px;
-      margin-left: auto;
-    }
+  /* Nota discreta de imágenes ilustrativas */
+  .mat-provisional-note {
+    margin: clamp(2rem, 4vh, 2.75rem) 0 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--mt-subtle);
+    line-height: 1.5;
   }
 
+  /* --------------------------------------------------------------------------
+     5. Responsive (1024px, 768px, 390px, 320px)
+     -------------------------------------------------------------------------- */
   @media (max-width: 768px) {
-    .materiales-grid {
+    .mat-hero {
+      padding-top: calc(var(--header-height, 90px) + 1.85rem);
+      padding-bottom: 1.75rem;
+    }
+
+    .mat-grid {
       grid-template-columns: 1fr;
+      row-gap: 2.25rem;
+    }
+
+    .mat-media {
+      aspect-ratio: 16 / 10.5;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .mat-eyebrow-row {
+      gap: 0.9rem;
+    }
+
+    .mat-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+    }
+
+    .mat-hero-title {
+      font-size: clamp(1.75rem, 7.8vw, 2.15rem);
+    }
+
+    .mat-hero-desc {
+      font-size: 0.92rem;
+    }
+
+    .mat-name {
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+    }
+
+    .mat-sub {
+      font-size: 0.78rem;
+    }
+  }
+
+  /* Accesibilidad: respetar prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .mat-grid.mat-reveal-ready .mat-card,
+    .mat-img,
+    .mat-explore-cue,
+    .mat-meta::after,
+    .mat-arrow {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .mat-grid.mat-reveal-ready .mat-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .mat-card-link:hover .mat-img-primary,
+    .mat-card-link:focus-visible .mat-img-primary,
+    .mat-card.has-detail .mat-card-link:hover .mat-img-detail,
+    .mat-card.has-detail .mat-card-link:focus-visible .mat-img-detail,
+    .mat-card-link:hover .mat-arrow,
+    .mat-card-link:focus-visible .mat-arrow {
+      transform: none !important;
     }
   }
 </style>
