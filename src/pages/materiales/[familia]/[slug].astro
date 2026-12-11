@@ -7,6 +7,7 @@ import {
   getModelBySlug,
   type MaterialFamilySlug
 } from '../../../data/materiales-catalogo';
+import { getPublicImageDimensions } from '../../../utils/image-meta';
 
 export function getStaticPaths() {
   return MATERIAL_MODELS.map((model) => ({
@@ -23,6 +24,7 @@ const modelSlug = Astro.params.slug as string;
 const family = getFamilyMeta(familiaSlug);
 const model = getModelBySlug(familiaSlug, modelSlug)!;
 const primaryImage = model.images[0];
+const primaryDims = getPublicImageDimensions(primaryImage.src);
 const hasMultipleImages = model.images.length > 1;
 
 const modelLabel = model.brand
@@ -35,7 +37,7 @@ const whatsappHref = getWhatsAppUrl(
 ---
 
 <MainLayout
-  title={`${model.name} — ${family.name} | Dodera Hermanos Marmolería`}
+  title={`${model.name}${model.brand ? ` (${model.brand})` : ''} — ${family.name} | Dodera Hermanos Marmolería`}
   description={`Ficha del material ${model.name} en nuestra colección de ${family.name}${model.brand ? ` (${model.brand})` : ''}. Consultanos por WhatsApp para tu proyecto.`}
   canonicalPath={`/materiales/${family.slug}/${model.slug}`}
   ogImage={primaryImage.src}
@@ -77,6 +79,8 @@ const whatsappHref = getWhatsAppUrl(
                 src={primaryImage.src}
                 alt={primaryImage.alt}
                 class="md-main-img"
+                width={primaryDims?.width}
+                height={primaryDims?.height}
                 loading="eager"
                 decoding="async"
               />
@@ -85,24 +89,29 @@ const whatsappHref = getWhatsAppUrl(
             {
               hasMultipleImages && (
                 <div class="md-thumbs" role="group" aria-label={`Vistas de ${model.name}`}>
-                  {model.images.map((img, idx) => (
-                    <button
-                      type="button"
-                      class:list={['md-thumb-btn', { 'is-active': idx === 0 }]}
-                      data-gallery-src={img.src}
-                      data-gallery-alt={img.alt}
-                      aria-label={`Ver fotografía ${idx + 1} de ${model.name}`}
-                      aria-pressed={idx === 0 ? 'true' : 'false'}
-                    >
-                      <img
-                        src={img.src}
-                        alt=""
-                        class="md-thumb-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  ))}
+                  {model.images.map((img, idx) => {
+                    const thumbDims = getPublicImageDimensions(img.src);
+                    return (
+                      <button
+                        type="button"
+                        class:list={['md-thumb-btn', { 'is-active': idx === 0 }]}
+                        data-gallery-src={img.src}
+                        data-gallery-alt={img.alt}
+                        aria-label={`Ver fotografía ${idx + 1} de ${model.name}`}
+                        aria-pressed={idx === 0 ? 'true' : 'false'}
+                      >
+                        <img
+                          src={img.src}
+                          alt=""
+                          class="md-thumb-img"
+                          width={thumbDims?.width}
+                          height={thumbDims?.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               )
             }

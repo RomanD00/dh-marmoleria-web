@@ -1,0 +1,166 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Página no encontrada | Dodera Hermanos Marmolería"
+  description="La página solicitada no existe o fue movida. Volvé al inicio o explorá los catálogos de Dodera Hermanos Marmolería."
+  canonicalPath="/404"
+  headerTheme="light"
+  activeNav=""
+  noIndex={true}
+>
+  <section class="nf-section" aria-labelledby="nf-title">
+    <div class="container">
+      <div class="nf-inner">
+        <div class="nf-eyebrow-row">
+          <span class="nf-rule" aria-hidden="true"></span>
+          <span class="nf-eyebrow">ERROR 404</span>
+        </div>
+
+        <h1 class="nf-title" id="nf-title">No encontramos esta página.</h1>
+
+        <p class="nf-desc">
+          El enlace puede haber cambiado o la dirección no existe. Podés volver al inicio o continuar
+          explorando nuestros catálogos.
+        </p>
+
+        <div class="nf-actions">
+          <a href="/" class="nf-btn-primary">
+            <span aria-hidden="true">←</span>
+            <span>Volver al inicio</span>
+          </a>
+        </div>
+
+        <nav class="nf-links" aria-label="Accesos rápidos">
+          <a href="/materiales" class="nf-link">Materiales</a>
+          <a href="/piletas-y-bachas" class="nf-link">Piletas y Bachas</a>
+          <a href="/mesas-de-arrime" class="nf-link">Mesas de Arrime</a>
+          <a href="/galeria" class="nf-link">Galería</a>
+          <a href="/contacto" class="nf-link">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .nf-section {
+    background-color: var(--color-bg-warm, #F9F8F5);
+    color: var(--color-text-main, #1A1A1A);
+    padding-top: calc(var(--header-height, 90px) + clamp(3.5rem, 8vh, 6rem));
+    padding-bottom: clamp(4.5rem, 10vh, 7.5rem);
+    min-height: 68vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .nf-inner {
+    max-width: 640px;
+  }
+
+  .nf-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .nf-rule {
+    width: 36px;
+    height: 1px;
+    background-color: #773508;
+    flex-shrink: 0;
+  }
+
+  .nf-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #773508;
+  }
+
+  .nf-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #121210;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .nf-desc {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #5C5852;
+    margin: 0 0 2.25rem 0;
+    max-width: 520px;
+  }
+
+  .nf-actions {
+    margin-bottom: 2.75rem;
+  }
+
+  .nf-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background-color: #121210;
+    color: #F9F8F5;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.9rem 1.75rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .nf-btn-primary:hover {
+    background-color: #773508;
+    transform: translateY(-1px);
+  }
+
+  .nf-btn-primary:focus-visible {
+    outline: 2px solid #773508;
+    outline-offset: 3px;
+  }
+
+  .nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(18, 18, 16, 0.12);
+  }
+
+  .nf-link {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1A1A1A;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .nf-link:hover,
+  .nf-link:focus-visible {
+    color: #773508;
+    border-bottom-color: #773508;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nf-btn-primary,
+    .nf-link {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

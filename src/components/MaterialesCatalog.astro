@@ -1,8 +1,7 @@
 ---
 import {
   MATERIALES_HERO_CONTENT,
-  MATERIALES_FAMILIES,
-  MATERIALES_PROVISIONAL_NOTICE
+  MATERIALES_FAMILIES
 } from '../data/materiales';
 ---
 
@@ -43,7 +42,7 @@ import {
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
                   class="mat-card-link"
-                  aria-label={`${item.exploreLabel} — ${item.code}`}
+                  aria-label={item.exploreLabel}
                 >
                   <div class="mat-media">
                     <img
@@ -77,11 +76,7 @@ import {
                   <div class="mat-meta">
                     <div class="mat-meta-left">
                       <h2 class="mat-name">{item.name}</h2>
-                      <p class="mat-sub">
-                        <span class="mat-code">{item.code}</span>
-                        <span class="mat-sep" aria-hidden="true">·</span>
-                        <span>{item.referenceNote}</span>
-                      </p>
+                      <p class="mat-sub">{item.referenceNote}</p>
                     </div>
 
                     <span class="mat-arrow" aria-hidden="true">
@@ -104,8 +99,6 @@ import {
           })
         }
       </div>
-
-      <p class="mat-provisional-note">{MATERIALES_PROVISIONAL_NOTICE}</p>
     </div>
   </section>
 </div>

@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import { PILETAS_PRODUCTS, getPiletaById } from '../../data/piletas';
+import { getPublicImageDimensions } from '../../utils/image-meta';
 
 export function getStaticPaths() {
   return PILETAS_PRODUCTS.map((product) => ({
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 const slug = Astro.params.slug as string;
 const product = getPiletaById(slug)!;
 const primaryImage = product.images[0];
+const primaryDims = getPublicImageDimensions(primaryImage.src);
 const hasMultipleImages = product.images.length > 1;
 ---
 
@@ -54,6 +56,8 @@ const hasMultipleImages = product.images.length > 1;
                 src={primaryImage.src}
                 alt={primaryImage.alt}
                 class="pd-main-img"
+                width={primaryDims?.width}
+                height={primaryDims?.height}
                 loading="eager"
                 decoding="async"
               />
@@ -62,24 +66,29 @@ const hasMultipleImages = product.images.length > 1;
             {
               hasMultipleImages && (
                 <div class="pd-thumbs" role="group" aria-label={`Vistas de ${product.name}`}>
-                  {product.images.map((img, idx) => (
-                    <button
-                      type="button"
-                      class:list={['pd-thumb-btn', { 'is-active': idx === 0 }]}
-                      data-gallery-src={img.src}
-                      data-gallery-alt={img.alt}
-                      aria-label={`Ver fotografía ${idx + 1} de ${product.name}`}
-                      aria-pressed={idx === 0 ? 'true' : 'false'}
-                    >
-                      <img
-                        src={img.src}
-                        alt=""
-                        class="pd-thumb-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  ))}
+                  {product.images.map((img, idx) => {
+                    const thumbDims = getPublicImageDimensions(img.src);
+                    return (
+                      <button
+                        type="button"
+                        class:list={['pd-thumb-btn', { 'is-active': idx === 0 }]}
+                        data-gallery-src={img.src}
+                        data-gallery-alt={img.alt}
+                        aria-label={`Ver fotografía ${idx + 1} de ${product.name}`}
+                        aria-pressed={idx === 0 ? 'true' : 'false'}
+                      >
+                        <img
+                          src={img.src}
+                          alt=""
+                          class="pd-thumb-img"
+                          width={thumbDims?.width}
+                          height={thumbDims?.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               )
             }

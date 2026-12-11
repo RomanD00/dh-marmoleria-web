@@ -1,5 +1,6 @@
 ---
 import type { PiletaProduct } from '../data/piletas';
+import { getPublicImageDimensions } from '../utils/image-meta';
 
 export interface Props {
   product: PiletaProduct;
@@ -7,6 +8,7 @@ export interface Props {
 }
 
 const { product, index } = Astro.props;
+const imgDims = getPublicImageDimensions(product.image);
 ---
 
 <article
@@ -28,8 +30,8 @@ const { product, index } = Astro.props;
         class="product-card-img"
         loading={index < 3 ? 'eager' : 'lazy'}
         decoding="async"
-        width="800"
-        height="600"
+        width={imgDims?.width}
+        height={imgDims?.height}
       />
     </div>
 
@@ -42,7 +44,7 @@ const { product, index } = Astro.props;
       <div class="product-divider" aria-hidden="true"></div>
 
       <div class="product-info-col">
-        <h3 class="product-title">{product.name}</h3>
+        <h2 class="product-title">{product.name}</h2>
         <p class="product-brand">{product.brandLabel}</p>
       </div>
 

@@ -1,6 +1,6 @@
 ---
 import MesaCard from './MesaCard.astro';
-import { MESAS_MODELS, MESAS_PROVISIONAL_NOTE } from '../data/mesas';
+import { MESAS_MODELS } from '../data/mesas';
 ---
 
 <section
@@ -21,13 +21,6 @@ import { MESAS_MODELS, MESAS_PROVISIONAL_NOTE } from '../data/mesas';
           <MesaCard model={model} index={index} />
         ))
       }
-    </div>
-
-    <!-- Nota Única de Provisionalidad con Líneas Laterales (Según Mockup) -->
-    <div class="mesas-provisional-banner" role="note">
-      <span class="provisional-line" aria-hidden="true"></span>
-      <p class="provisional-text">{MESAS_PROVISIONAL_NOTE}</p>
-      <span class="provisional-line" aria-hidden="true"></span>
     </div>
   </div>
 </section>

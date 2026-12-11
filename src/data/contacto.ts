@@ -44,7 +44,7 @@ export const CONTACTO_FORM_CONFIG = {
   descripcionLabel: 'Contanos un poco más',
   descripcionPlaceholder:
     'Escribí los detalles de tu idea, medidas aproximadas, materiales de interés o cualquier información que nos ayude a asesorarte mejor.',
-  submitLabel: 'Continuar por WhatsApp',
+  submitLabel: 'Enviar por WhatsApp',
   directLinkLabel: 'También podés escribirnos directamente.',
   directLinkMessage: 'Hola! Quisiera realizar una consulta sobre un proyecto en DH Mármoles.'
 } as const;

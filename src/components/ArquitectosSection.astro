@@ -1,5 +1,8 @@
 ---
 import { getWhatsAppUrl } from '../config/site';
+import { getPublicImageDimensions } from '../utils/image-meta';
+
+const arquitectosImgDims = getPublicImageDimensions('/assets/arquitectos/canal-arquitectos-planos.jpg');
 
 const beneficios = [
   {
@@ -99,6 +102,8 @@ const beneficios = [
           src="/assets/arquitectos/canal-arquitectos-planos.jpg"
           alt="Planos arquitectónicos de obra enrollados, muestras de piedra natural y estilográfica sobre mesada de mármol"
           class="blueprint-img"
+          width={arquitectosImgDims?.width}
+          height={arquitectosImgDims?.height}
           loading="lazy"
           decoding="async"
         />

@@ -1,6 +1,6 @@
 ---
 import { resolveGaleriaHref } from '../config/site';
-import { OBRAS_DESTACADAS, OBRAS_PROVISIONAL_NOTICE, type ObraItem } from '../data/obras';
+import { OBRAS_DESTACADAS, type ObraItem } from '../data/obras';
 
 export interface Props {
   items?: ObraItem[];
@@ -81,10 +81,8 @@ const galeriaHref = resolveGaleriaHref('dark');
       }
     </div>
 
-    <!-- Pie editorial: aclaración discreta de imágenes ilustrativas + CTA hacia Galería -->
+    <!-- Pie editorial: CTA hacia Galería -->
     <div class="obras-footer-bar">
-      <p class="obras-provisional-note">{OBRAS_PROVISIONAL_NOTICE}</p>
-
       <a href={galeriaHref} class="obras-cta-link">
         <span>Ver todas las obras</span>
         <svg

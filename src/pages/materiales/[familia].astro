@@ -9,6 +9,7 @@ import {
   getModelHref,
   type MaterialFamilySlug
 } from '../../data/materiales-catalogo';
+import { getPublicImageDimensions } from '../../utils/image-meta';
 
 export function getStaticPaths() {
   return MATERIAL_FAMILY_SLUGS.map((familia) => ({
@@ -110,6 +111,8 @@ const familyConsultHref = getWhatsAppUrl(
             models.map((model, idx) => {
               const primaryImg = model.images[0];
               const secondaryImg = model.images[1];
+              const primaryDims = getPublicImageDimensions(primaryImg.src);
+              const secondaryDims = secondaryImg ? getPublicImageDimensions(secondaryImg.src) : null;
               return (
                 <article
                   class:list={['mf-card', { 'has-secondary': Boolean(secondaryImg) }]}
@@ -125,6 +128,8 @@ const familyConsultHref = getWhatsAppUrl(
                         src={primaryImg.src}
                         alt={primaryImg.alt}
                         class="mf-img mf-img-primary"
+                        width={primaryDims?.width}
+                        height={primaryDims?.height}
                         loading={idx < 3 ? 'eager' : 'lazy'}
                         decoding="async"
                       />
@@ -133,6 +138,8 @@ const familyConsultHref = getWhatsAppUrl(
                           src={secondaryImg.src}
                           alt={secondaryImg.alt}
                           class="mf-img mf-img-secondary"
+                          width={secondaryDims?.width}
+                          height={secondaryDims?.height}
                           loading="lazy"
                           decoding="async"
                           aria-hidden="true"

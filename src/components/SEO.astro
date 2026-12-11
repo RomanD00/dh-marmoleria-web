@@ -1,6 +1,7 @@
 ---
 import { SITE_CONFIG, IS_BETA_MODE } from '../config/site';
 import { FAQ_ITEMS, FAQ_IS_PLACEHOLDER } from '../data/faqs';
+import { getPublicImageDimensions } from '../utils/image-meta';
 
 export interface BreadcrumbItem {
   name: string;
@@ -29,7 +30,9 @@ const {
 
 const cleanPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/$/, '');
 const canonicalUrl = new URL(cleanPath, SITE_CONFIG.url).toString();
-const fullOgImageUrl = new URL(ogImage, SITE_CONFIG.url).toString();
+const effectiveOgImage = ogImage.toLowerCase().endsWith('.avif') ? SITE_CONFIG.ogImage : ogImage;
+const fullOgImageUrl = new URL(effectiveOgImage, SITE_CONFIG.url).toString();
+const ogImageDims = getPublicImageDimensions(effectiveOgImage);
 
 const businessSchema = {
   '@context': 'https://schema.org',
@@ -103,8 +106,8 @@ const breadcrumbSchema =
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={fullOgImageUrl} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+{ogImageDims && <meta property="og:image:width" content={String(ogImageDims.width)} />}
+{ogImageDims && <meta property="og:image:height" content={String(ogImageDims.height)} />}
 
 <!-- Twitter Cards -->
 <meta name="twitter:card" content="summary_large_image" />

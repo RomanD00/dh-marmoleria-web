@@ -158,16 +158,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropdownLinks = Array.from(
       catalogDropdownItem.querySelectorAll('.nav-dropdown-link')
     );
+    let openedViaHover = false;
 
     // Soporte Mouse en escritorio (sincroniza estado aria-expanded y clase .is-open)
     catalogDropdownItem.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'mouse' && window.innerWidth > 768) {
+        if (!catalogDropdownItem.classList.contains('is-open')) {
+          openedViaHover = true;
+        }
         openCatalogDropdown();
       }
     });
 
     catalogDropdownItem.addEventListener('pointerleave', (e) => {
       if (e.pointerType === 'mouse' && window.innerWidth > 768) {
+        openedViaHover = false;
         closeCatalogDropdown();
       }
     });
@@ -176,6 +181,13 @@ document.addEventListener('DOMContentLoaded', () => {
     catalogDropdownBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = catalogDropdownItem.classList.contains('is-open');
+      if (isOpen && openedViaHover && window.innerWidth > 768) {
+        // Si se abrió por hover y el usuario hace clic, fijar abierto en lugar de cerrarlo
+        openedViaHover = false;
+        openCatalogDropdown();
+        return;
+      }
+      openedViaHover = false;
       if (isOpen) {
         closeCatalogDropdown();
       } else {
@@ -186,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Cerrar al seleccionar una opción del dropdown
     dropdownLinks.forEach((link) => {
       link.addEventListener('click', () => {
+        openedViaHover = false;
         closeCatalogDropdown();
       });
     });

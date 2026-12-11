@@ -31,10 +31,6 @@ const whatsappUrl = getWhatsAppUrl(GALERIA_CTA_CONTENT.whatsappMessage);
       <p class="dh-galeria-hero-desc">
         {GALERIA_HERO_CONTENT.description}
       </p>
-
-      <div class="dh-galeria-meta-bar">
-        <span class="dh-galeria-meta-note">{GALERIA_HERO_CONTENT.provisionalNotice}</span>
-      </div>
     </div>
   </section>
 
@@ -65,7 +61,7 @@ const whatsappUrl = getWhatsAppUrl(GALERIA_CTA_CONTENT.whatsappMessage);
 
                 <figcaption class="dh-galeria-caption">
                   <span class="dh-galeria-num">{item.num}</span>
-                  {hasVerifiedMeta ? (
+                  {hasVerifiedMeta && (
                     <div class="dh-galeria-verified-meta">
                       {item.title && <span class="dh-galeria-item-title">{item.title}</span>}
                       {(item.material || item.location) && (
@@ -74,8 +70,6 @@ const whatsappUrl = getWhatsAppUrl(GALERIA_CTA_CONTENT.whatsappMessage);
                         </span>
                       )}
                     </div>
-                  ) : (
-                    <span class="dh-galeria-illustrative-tag">Imagen ilustrativa de referencia</span>
                   )}
                 </figcaption>
               </figure>

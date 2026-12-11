@@ -1,5 +1,6 @@
 ---
 import { CATALOG_HOME_CARDS, resolveCatalogCardHref } from '../data/catalogos';
+import { getPublicImageDimensions } from '../utils/image-meta';
 ---
 
 <section class="catalogo-section" id="catalogos">
@@ -23,6 +24,7 @@ import { CATALOG_HOME_CARDS, resolveCatalogCardHref } from '../data/catalogos';
         CATALOG_HOME_CARDS.map((card) => {
           const targetHref = resolveCatalogCardHref(card);
           const isExternal = targetHref.startsWith('http');
+          const imgDims = getPublicImageDimensions(card.image);
           return (
             <article class:list={['catalogo-card', card.isWide ? 'card-wide' : 'card-narrow']}>
               <a
@@ -37,6 +39,8 @@ import { CATALOG_HOME_CARDS, resolveCatalogCardHref } from '../data/catalogos';
                     src={card.image}
                     alt={card.imageAlt}
                     class:list={['card-img', card.imagePositionClass]}
+                    width={imgDims?.width}
+                    height={imgDims?.height}
                     loading="lazy"
                     decoding="async"
                   />

@@ -39,11 +39,13 @@ import { PILETAS_FILTERS } from '../data/piletas';
   }
 
   .filter-group {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     background-color: transparent;
     padding: 0;
+    width: 100%;
   }
 
   .filter-toggle-btn {
@@ -94,23 +96,23 @@ import { PILETAS_FILTERS } from '../data/piletas';
     .filter-group {
       width: 100%;
       justify-content: flex-start;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-    }
-
-    .filter-group::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 0;
     }
 
     .filter-toggle-btn {
       min-height: 44px;
-      padding: 10px 20px;
+      padding: 10px 18px;
       font-size: 0.8125rem;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .filter-toggle-btn {
+      padding: 10px 15px;
     }
   }
 </style>
