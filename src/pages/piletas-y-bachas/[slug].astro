@@ -105,6 +105,18 @@ const hasMultipleImages = product.images.length > 1;
                 <dd class="pd-meta-val">{product.brandLabel}</dd>
               </div>
               <div class="pd-meta-row">
+                <dt class="pd-meta-key">TIPO</dt>
+                <dd class="pd-meta-val">{product.categoryLabel}</dd>
+              </div>
+              {
+                product.installationLabel && (
+                  <div class="pd-meta-row">
+                    <dt class="pd-meta-key">COLOCACIÓN</dt>
+                    <dd class="pd-meta-val">{product.installationLabel}</dd>
+                  </div>
+                )
+              }
+              <div class="pd-meta-row">
                 <dt class="pd-meta-key">FOTOGRAFÍAS</dt>
                 <dd class="pd-meta-val">
                   {product.images.length} {product.images.length === 1 ? 'imagen' : 'imágenes'}

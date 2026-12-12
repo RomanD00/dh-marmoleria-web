@@ -3,6 +3,7 @@ import {
   MATERIALES_HERO_CONTENT,
   MATERIALES_FAMILIES
 } from '../data/materiales';
+import { getPublicImageDimensions } from '../utils/image-meta';
 ---
 
 <div class="mat-page">
@@ -32,6 +33,8 @@ import {
           MATERIALES_FAMILIES.map((item, index) => {
             const isExternal = item.href.startsWith('http');
             const hasDetail = Boolean(item.detailImage);
+            const primaryDims = getPublicImageDimensions(item.primaryImage);
+            const detailDims = item.detailImage ? getPublicImageDimensions(item.detailImage) : null;
             return (
               <article
                 class:list={['mat-card', `mat-stagger-${index + 1}`, { 'has-detail': hasDetail }]}
@@ -51,8 +54,8 @@ import {
                       class="mat-img mat-img-primary"
                       loading={index < 2 ? 'eager' : 'lazy'}
                       decoding="async"
-                      width="927"
-                      height="600"
+                      width={primaryDims?.width}
+                      height={primaryDims?.height}
                     />
                     {
                       item.detailImage && (
@@ -62,8 +65,8 @@ import {
                           class="mat-img mat-img-detail"
                           loading="lazy"
                           decoding="async"
-                          width="982"
-                          height="690"
+                          width={detailDims?.width}
+                          height={detailDims?.height}
                           aria-hidden="true"
                         />
                       )

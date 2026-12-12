@@ -3,7 +3,7 @@
 **Proyecto:** Dodera Hermanos Marmolería (`dhmarmoleria.com.ar`)  
 **Stack:** Astro `7.4.7` (SSG `output: "static"`) + `@astrojs/sitemap` `3.7.4` + Vanilla JS/CSS + Vercel  
 **Fecha de auditoría:** 10 de diciembre de 2026  
-**Última actualización:** 10 de diciembre de 2026 — **Fase 1 de correcciones técnicas aplicada y verificada (`AUD-003` a `AUD-009` resueltos)**  
+**Última actualización:** 11 de diciembre de 2026 — **Fase 1 y Fase 2 de correcciones aplicadas y verificadas (`AUD-003` a `AUD-009`, `AUD-011`, `AUD-013`, `AUD-014` y filtros combinables de Piletas resueltos)**  
 **Rama / estado revisado:** `main` (commit base `7f7c752` + cambios locales acumulados sin commitear; build local verificado en `dist/` con **326 páginas estáticas** incluyendo `404.html`).
 
 ---
@@ -198,7 +198,8 @@ Hoy existen **2 bloqueadores críticos de publicación** (el modo beta/`noindex`
 
 ---
 
-### `AUD-011` — Duplicación desincronizada de `main.js`, páginas draft huérfanas y 43 assets sin uso
+### `AUD-011` — Duplicación desincronizada de `main.js`, páginas draft huérfanas y 43 assets sin uso — **[RESUELTO — 11/12/2026]**
+- **Estado:** ✅ Eliminados `src/scripts/main.js`, `src/pages-draft/`, `CatalogDetailSection.astro`, `PageHero.astro` y 30 assets huérfanos en `public/assets/` (`534.5 KB`). Build verificado con `0` imágenes rotas y `0` enlaces rotos.
 - **Categoría:** Calidad y Mantenibilidad
 - **Severidad:** MEDIA
 - **Descripción:** Existen archivos obsoletos que aumentan el riesgo de editar el archivo equivocado o inflar el repositorio/despliegue:
@@ -228,7 +229,8 @@ Hoy existen **2 bloqueadores críticos de publicación** (el modo beta/`noindex`
 
 ---
 
-### `AUD-013` — Typo en slug/nombre de producto `johnson-luuxor-si85-a` y `alt` con texto "Imagen ilustrativa"
+### `AUD-013` — Typo en slug/nombre de producto `johnson-luuxor-si85-a` y `alt` con texto "Imagen ilustrativa" — **[RESUELTO — 11/12/2026]**
+- **Estado:** ✅ Corregido slug/nombre a `johnson-luxor-si85-a` (`Luxor SI85 A`), `Luxor Compact SI71 A`, `Quadra Mini Q55A` y `Nano PVD` en `src/data/piletas.ts`, y limpiados los `alt` de `src/data/obras.ts` y `src/data/galeria.ts`. Verificado en navegador y `dist/`.
 - **Categoría:** Calidad / SEO Técnico
 - **Severidad:** BAJA
 - **Descripción:**
@@ -243,7 +245,8 @@ Hoy existen **2 bloqueadores críticos de publicación** (el modo beta/`noindex`
 
 ---
 
-### `AUD-014` — `middleware.js` de beta privada y `Strict-Transport-Security: preload`
+### `AUD-014` — `middleware.js` de beta privada y `Strict-Transport-Security: preload` — **[RESUELTO (HSTS) — 11/12/2026]**
+- **Estado:** ✅ Eliminado `includeSubDomains; preload` de `Strict-Transport-Security` en `vercel.json` (ahora `max-age=63072000`) para proteger `mail.dhmarmoleria.com.ar` en DonWeb. `middleware.js` se mantiene con bypass automático para `dhmarmoleria.com.ar`.
 - **Categoría:** Seguridad / Producción
 - **Severidad:** BAJA *(riesgo operativo potencial)*
 - **Descripción:**
@@ -342,10 +345,10 @@ Para **lanzamiento público definitivo en `dhmarmoleria.com.ar`**, deben resolve
 - [ ] `IS_BETA_MODE = false` en `src/config/site.ts` y `astro.config.mjs`.
 - [ ] Header `X-Robots-Tag: noindex, nofollow, noarchive` eliminado de `vercel.json`.
 - [ ] `https://dhmarmoleria.com.ar/sitemap-index.xml` devolviendo las 325 URLs indexables.
-- [ ] Dominio `dhmarmoleria.com.ar` y `www.dhmarmoleria.com.ar` en verde con SSL válido en Vercel (y correo corporativo preservado si existiera).
+- [x] Dominio `dhmarmoleria.com.ar` y `www.dhmarmoleria.com.ar` en verde con SSL válido en Vercel (y correo corporativo preservado en DonWeb).
 - [x] Página `404.astro` personalizada probada en build local (`astro preview` — HTTP 404 verificado; pendiente confirmar tras deploy en producción).
 - [x] Dropdown `Catálogo` en escritorio probado tanto por hover como por clic (y menú móvil `390px`).
 - [x] Títulos únicos en las 247 fichas de Materiales (`0` duplicados) y fallback JPG para `og:image` en las 17 fichas Silestone (pendiente probar preview real en WhatsApp tras deploy).
-- [ ] Filtros de Piletas actualizados con la clasificación de Trinidad (`flex-wrap` ya verificado en `320px`, `390px` y `768px`).
+- [x] Filtros combinables de Piletas implementados con la clasificación de Trinidad (`Marca` / `Tipo` / `Colocación`) y verificados en `320px`, `390px`, `768px` y `1440px`.
 - [ ] Localidad confirmada en FAQ #1 y todos los cambios locales commiteados y pusheados a `origin/main`.
 - [ ] Prueba manual en celular real (iOS Safari + Android Chrome) y verificación de PageSpeed Insights en producción.

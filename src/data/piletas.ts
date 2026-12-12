@@ -9,6 +9,8 @@
 import { getWhatsAppUrl } from '../config/site';
 
 export type PiletaBrand = 'johnson' | 'neue';
+export type PiletaCategory = 'cocina-simple' | 'cocina-doble' | 'lavadero' | 'bano' | 'griferias';
+export type PiletaInstallation = 'sobremesada' | 'bajo-mesada' | 'enrasada';
 
 export interface PiletaImage {
   src: string;
@@ -21,6 +23,10 @@ export interface PiletaProduct {
   brand: PiletaBrand;
   brandLabel: string;
   name: string;
+  category: PiletaCategory;
+  categoryLabel: string;
+  installations: PiletaInstallation[];
+  installationLabel: string;
   image: string;
   imageAlt: string;
   images: PiletaImage[];
@@ -32,13 +38,58 @@ export interface BrandFilterOption {
   label: string;
 }
 
+export interface CategoryFilterOption {
+  id: 'all' | PiletaCategory;
+  label: string;
+}
+
+export interface InstallationFilterOption {
+  id: 'all' | PiletaInstallation;
+  label: string;
+}
+
 export const PILETAS_FILTERS: BrandFilterOption[] = [
   { id: 'all', label: 'Todas' },
   { id: 'johnson', label: 'Johnson' },
   { id: 'neue', label: 'Neue' }
 ];
 
-const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
+export const PILETAS_CATEGORY_FILTERS: CategoryFilterOption[] = [
+  { id: 'all', label: 'Todas' },
+  { id: 'cocina-simple', label: 'Cocina · Simples' },
+  { id: 'cocina-doble', label: 'Cocina · Dobles' },
+  { id: 'lavadero', label: 'Lavadero' },
+  { id: 'bano', label: 'Baño' },
+  { id: 'griferias', label: 'Griferías' }
+];
+
+export const PILETAS_INSTALLATION_FILTERS: InstallationFilterOption[] = [
+  { id: 'all', label: 'Todas' },
+  { id: 'sobremesada', label: 'Sobremesada' },
+  { id: 'bajo-mesada', label: 'Bajo mesada' },
+  { id: 'enrasada', label: 'Enrasada' }
+];
+
+export const PILETAS_CATEGORY_LABELS: Record<PiletaCategory, string> = {
+  'cocina-simple': 'Cocina · Simple',
+  'cocina-doble': 'Cocina · Doble',
+  lavadero: 'Lavadero · Simple',
+  bano: 'Baño',
+  griferias: 'Grifería'
+};
+
+export const PILETAS_INSTALLATION_LABELS: Record<PiletaInstallation, string> = {
+  sobremesada: 'Sobremesada',
+  'bajo-mesada': 'Bajo mesada',
+  enrasada: 'Enrasada'
+};
+
+type RawPiletaProduct = Omit<
+  PiletaProduct,
+  'whatsappUrl' | 'category' | 'categoryLabel' | 'installations' | 'installationLabel'
+>;
+
+const RAW_PILETAS_PRODUCTS: RawPiletaProduct[] = [
   {
     "id": "johnson-griferia-glow-black",
     "num": "01",
@@ -527,7 +578,7 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "26",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Lxor Compact SI71 A",
+    "name": "Luxor Compact SI71 A",
     "image": "/assets/piletas/catalogo/johnson/johnson-lxor-compact-si71-a/01.webp",
     "imageAlt": "JOHNSON ACERO Lxor Compact SI71 A — vista principal",
     "images": [
@@ -1008,11 +1059,11 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     ]
   },
   {
-    "id": "johnson-luuxor-si85-a",
+    "id": "johnson-luxor-si85-a",
     "num": "49",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Luuxor SI85 A",
+    "name": "Luxor SI85 A",
     "image": "/assets/piletas/catalogo/johnson/johnson-luuxor-si85-a/01.webp",
     "imageAlt": "JOHNSON ACERO Luuxor SI85 A — vista principal",
     "images": [
@@ -1086,7 +1137,7 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "51",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Qadra Mini Q55a",
+    "name": "Quadra Mini Q55A",
     "image": "/assets/piletas/catalogo/johnson/johnson-qadra-mini-q55a/01.webp",
     "imageAlt": "JOHNSON ACERO Qadra Mini Q55a — vista principal",
     "images": [
@@ -1206,21 +1257,21 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "55",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Signature Enkel 45 Rose Gold Nano PDV",
+    "name": "Signature Enkel 45 Rose Gold Nano PVD",
     "image": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-rose-gold-nano-pdv/01.webp",
-    "imageAlt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PDV — vista principal",
+    "imageAlt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PVD — vista principal",
     "images": [
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-rose-gold-nano-pdv/01.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PDV — vista principal"
+        "alt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PVD — vista principal"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-rose-gold-nano-pdv/02.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PDV — vista 2"
+        "alt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PVD — vista 2"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-rose-gold-nano-pdv/03.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PDV — vista 3"
+        "alt": "JOHNSON ACERO Signature Enkel 45 Rose Gold Nano PVD — vista 3"
       }
     ]
   },
@@ -1248,21 +1299,21 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "57",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Signature Enkel 45 Gun Black Nano PDV",
+    "name": "Signature Enkel 45 Gun Black Nano PVD",
     "image": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-gun-black-nano-pdv/01.webp",
-    "imageAlt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PDV — vista principal",
+    "imageAlt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PVD — vista principal",
     "images": [
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-gun-black-nano-pdv/01.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PDV — vista principal"
+        "alt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PVD — vista principal"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-gun-black-nano-pdv/02.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PDV — vista 2"
+        "alt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PVD — vista 2"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-45-gun-black-nano-pdv/03.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PDV — vista 3"
+        "alt": "JOHNSON ACERO Signature Enkel 45 Gun Black Nano PVD — vista 3"
       }
     ]
   },
@@ -1294,29 +1345,29 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "59",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Signature Enkel 55 Gun Black Nano PDV",
+    "name": "Signature Enkel 55 Gun Black Nano PVD",
     "image": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-gun-black-nano-pdv/01.webp",
-    "imageAlt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PDV — vista principal",
+    "imageAlt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PVD — vista principal",
     "images": [
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-gun-black-nano-pdv/01.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PDV — vista principal"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PVD — vista principal"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-gun-black-nano-pdv/02.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PDV — vista 2"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PVD — vista 2"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-gun-black-nano-pdv/03.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PDV — vista 3"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PVD — vista 3"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-gun-black-nano-pdv/04.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PDV — vista 4"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PVD — vista 4"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-gun-black-nano-pdv/05.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PDV — vista 5"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Gun Black Nano PVD — vista 5"
       }
     ]
   },
@@ -1325,25 +1376,25 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "60",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Signature Enkel 55 Rose Gold Nano PDV",
+    "name": "Signature Enkel 55 Rose Gold Nano PVD",
     "image": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-rose-gold-nano-pdv/01.webp",
-    "imageAlt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PDV — vista principal",
+    "imageAlt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PVD — vista principal",
     "images": [
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-rose-gold-nano-pdv/01.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PDV — vista principal"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PVD — vista principal"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-rose-gold-nano-pdv/02.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PDV — vista 2"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PVD — vista 2"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-rose-gold-nano-pdv/03.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PDV — vista 3"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PVD — vista 3"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-55-rose-gold-nano-pdv/04.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PDV — vista 4"
+        "alt": "JOHNSON ACERO Signature Enkel 55 Rose Gold Nano PVD — vista 4"
       }
     ]
   },
@@ -1379,25 +1430,25 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "62",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Signature Enkel 75 Gun Black Nano PDV",
+    "name": "Signature Enkel 75 Gun Black Nano PVD",
     "image": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-gun-black-nano-pdv/01.webp",
-    "imageAlt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PDV — vista principal",
+    "imageAlt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PVD — vista principal",
     "images": [
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-gun-black-nano-pdv/01.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PDV — vista principal"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PVD — vista principal"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-gun-black-nano-pdv/02.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PDV — vista 2"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PVD — vista 2"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-gun-black-nano-pdv/03.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PDV — vista 3"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PVD — vista 3"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-gun-black-nano-pdv/04.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PDV — vista 4"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Gun Black Nano PVD — vista 4"
       }
     ]
   },
@@ -1406,25 +1457,25 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
     "num": "63",
     "brand": "johnson",
     "brandLabel": "JOHNSON ACERO",
-    "name": "Signature Enkel 75 Rose Gold Nano PDV",
+    "name": "Signature Enkel 75 Rose Gold Nano PVD",
     "image": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-rose-gold-nano-pdv/01.webp",
-    "imageAlt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PDV — vista principal",
+    "imageAlt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PVD — vista principal",
     "images": [
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-rose-gold-nano-pdv/01.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PDV — vista principal"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PVD — vista principal"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-rose-gold-nano-pdv/02.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PDV — vista 2"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PVD — vista 2"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-rose-gold-nano-pdv/03.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PDV — vista 3"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PVD — vista 3"
       },
       {
         "src": "/assets/piletas/catalogo/johnson/johnson-signature-enkel-75-rose-gold-nano-pdv/04.webp",
-        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PDV — vista 4"
+        "alt": "JOHNSON ACERO Signature Enkel 75 Rose Gold Nano PVD — vista 4"
       }
     ]
   },
@@ -1553,12 +1604,110 @@ const RAW_PILETAS_PRODUCTS: Omit<PiletaProduct, 'whatsappUrl'>[] = [
   }
 ];
 
-export const PILETAS_PRODUCTS: PiletaProduct[] = RAW_PILETAS_PRODUCTS.map((item) => ({
-  ...item,
-  whatsappUrl: getWhatsAppUrl(
-    `Hola Dodera Hermanos Marmolería, quisiera consultar por ${item.name} (${item.brandLabel}).`
-  )
-}));
+const ALL_INSTALLATIONS: PiletaInstallation[] = ['sobremesada', 'enrasada', 'bajo-mesada'];
+
+const PILETA_SPECS: Record<
+  string,
+  { category: PiletaCategory; installations: PiletaInstallation[] }
+> = {
+  // Griferías Johnson (3)
+  'johnson-griferia-glow-black': { category: 'griferias', installations: [] },
+  'johnson-griferia-glow-black-gold': { category: 'griferias', installations: [] },
+  'johnson-griferia-glow-steel': { category: 'griferias', installations: [] },
+
+  // Baño Johnson (10)
+  'johnson-aura-38-rose-gold-nano-pvd': { category: 'bano', installations: [] },
+  'johnson-axis-55-black-nano-pvd': { category: 'bano', installations: [] },
+  'johnson-baly-340l': { category: 'bano', installations: [] },
+  'johnson-danna': { category: 'bano', installations: [] },
+  'johnson-o-250l': { category: 'bano', installations: [] },
+  'johnson-o-300l': { category: 'bano', installations: [] },
+  'johnson-o-340l': { category: 'bano', installations: [] },
+  'johnson-ov-330l': { category: 'bano', installations: [] },
+  'johnson-ov-370l': { category: 'bano', installations: [] },
+  'johnson-ov-440l': { category: 'bano', installations: [] },
+
+  // Cocina · Dobles Johnson (14)
+  'johnson-quadra-max-q084-a': { category: 'cocina-doble', installations: ['sobremesada'] },
+  'johnson-quadra-q-085-a': { category: 'cocina-doble', installations: ['sobremesada'] },
+  'johnson-quadra-q76': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-quadra-q-76-a': { category: 'cocina-doble', installations: ['sobremesada'] },
+  'johnson-c-37': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-c-28': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-r-37': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-r-63': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-r-6318-f': { category: 'cocina-doble', installations: ['sobremesada'] },
+  'johnson-axa-d78-a': { category: 'cocina-doble', installations: ['sobremesada'] },
+  'johnson-cc-28': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-rr-63': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-rr-37': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+  'johnson-cc-37': { category: 'cocina-doble', installations: ['bajo-mesada'] },
+
+  // Cocina · Simples Johnson (33)
+  'johnson-signature-enkel-75-rose-gold-nano-pdv': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-55-rose-gold-nano-pdv': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-45-rose-gold-nano-pdv': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-75-gun-black-nano-pdv': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-55-gun-black-nano-pdv': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-45-gun-black-nano-pdv': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-75': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-55': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-signature-enkel-45-acero-inoxidable': { category: 'cocina-simple', installations: ALL_INSTALLATIONS },
+  'johnson-curve-si77-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-luxor-si85-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-lxor-compact-si71-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-luxor-mini-si55-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-quadra-max-q71-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-qadra-mini-q55a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-quadra-q37': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-quadra-q40': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-e60': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-e60-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-e54': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-e-50-18': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-e-44': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-e-37': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-e-28': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-t-34': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-o-37a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-on-30a': { category: 'cocina-simple', installations: ['sobremesada'] },
+  'johnson-ee-28': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-zz-52': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-tt-34': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-ee-37': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-z-52': { category: 'cocina-simple', installations: ['bajo-mesada'] },
+  'johnson-zn-5218-a': { category: 'cocina-simple', installations: ['sobremesada'] },
+
+  // Lavadero Johnson (3 — todas simples)
+  'johnson-g50': { category: 'lavadero', installations: ['bajo-mesada'] },
+  'johnson-ln-50': { category: 'lavadero', installations: ['bajo-mesada'] },
+  'johnson-ln-50-a': { category: 'lavadero', installations: ['sobremesada'] },
+
+  // Neue (5)
+  'neue-bacha-de-bano-dalian': { category: 'bano', installations: [] },
+  'neue-bacha-de-bano-tianjin': { category: 'bano', installations: [] },
+  'neue-bacha-de-cocina-essen': { category: 'cocina-doble', installations: [] },
+  'neue-bacha-de-cocina-friburgo': { category: 'cocina-simple', installations: [] },
+  'neue-bacha-de-cocina-stuttgart': { category: 'cocina-simple', installations: [] }
+};
+
+export const PILETAS_PRODUCTS: PiletaProduct[] = RAW_PILETAS_PRODUCTS.map((item) => {
+  const spec = PILETA_SPECS[item.id] ?? { category: 'cocina-simple', installations: [] };
+  const installationLabel = spec.installations
+    .map((inst) => PILETAS_INSTALLATION_LABELS[inst])
+    .join(' / ');
+
+  return {
+    ...item,
+    category: spec.category,
+    categoryLabel: PILETAS_CATEGORY_LABELS[spec.category],
+    installations: spec.installations,
+    installationLabel,
+    whatsappUrl: getWhatsAppUrl(
+      `Hola Dodera Hermanos Marmolería, quisiera consultar por ${item.name} (${item.brandLabel}).`
+    )
+  };
+});
 
 export function getPiletaById(id: string): PiletaProduct | undefined {
   return PILETAS_PRODUCTS.find((p) => p.id === id);

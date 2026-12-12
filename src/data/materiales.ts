@@ -19,7 +19,7 @@ import { getWhatsAppUrl } from '../config/site';
  * Flag global para la beta privada: las fotografías actuales son ilustrativas
  * hasta incorporar el muestrario definitivo de placas del Drive.
  */
-export const MATERIALES_MEDIA_IS_PROVISIONAL = true;
+export const MATERIALES_MEDIA_IS_PROVISIONAL = false;
 
 export interface MaterialFamily {
   id: 'granito' | 'cuarzo' | 'sinterizados' | 'marmol';
@@ -52,11 +52,13 @@ export const MATERIALES_FAMILIES: MaterialFamily[] = [
     name: 'GRANITO',
     exploreLabel: 'EXPLORAR GRANITO',
     referenceNote: '24 modelos',
-    primaryImage: '/assets/materiales/01-granito.jpg',
-    alt: 'Muestra arquitectónica de granito natural macizo con canto pulido',
+    primaryImage: '/assets/materiales/01-granito.webp',
+    detailImage: '/assets/materiales/01-granito-hover.webp',
+    alt: 'Placa de granito natural Blue Night con vetas oscuras y doradas',
+    detailAlt: 'Isla y mesada de cocina realizada en granito natural Blue Night',
     href: '/materiales/granito',
     pendingRoute: '/materiales/granito',
-    isProvisional: true
+    isProvisional: false
   },
   {
     id: 'cuarzo',
@@ -64,11 +66,13 @@ export const MATERIALES_FAMILIES: MaterialFamily[] = [
     name: 'CUARZO',
     exploreLabel: 'EXPLORAR CUARZO',
     referenceNote: '88 modelos',
-    primaryImage: '/assets/materiales/02-cuarzo.jpg',
-    alt: 'Muestra arquitectónica de cuarzo de ingeniería con terminación uniforme',
+    primaryImage: '/assets/materiales/02-cuarzo.webp',
+    detailImage: '/assets/materiales/02-cuarzo-hover.webp',
+    alt: 'Placa de cuarzo Palisades Gold con vetas cálidas sutiles',
+    detailAlt: 'Cocina con isla en cascada y alzada retroiluminada en cuarzo Palisades Gold',
     href: '/materiales/cuarzo',
     pendingRoute: '/materiales/cuarzo',
-    isProvisional: true
+    isProvisional: false
   },
   {
     id: 'sinterizados',
@@ -76,11 +80,13 @@ export const MATERIALES_FAMILIES: MaterialFamily[] = [
     name: 'SINTERIZADOS',
     exploreLabel: 'EXPLORAR SINTERIZADOS',
     referenceNote: '103 modelos',
-    primaryImage: '/assets/materiales/03-sinterizados.jpg',
-    alt: 'Muestra arquitectónica de superficie sinterizada de alto rendimiento',
+    primaryImage: '/assets/materiales/03-sinterizados.webp',
+    detailImage: '/assets/materiales/03-sinterizados-hover.webp',
+    alt: 'Placa de superficie sinterizada Coralina en tono arena natural',
+    detailAlt: 'Mesada y alzada continua realizadas en superficie sinterizada Coralina',
     href: '/materiales/sinterizados',
     pendingRoute: '/materiales/sinterizados',
-    isProvisional: true
+    isProvisional: false
   },
   {
     id: 'marmol',
@@ -88,13 +94,13 @@ export const MATERIALES_FAMILIES: MaterialFamily[] = [
     name: 'MÁRMOL',
     exploreLabel: 'EXPLORAR MÁRMOL',
     referenceNote: '32 modelos',
-    primaryImage: '/assets/materiales/04-marmol.jpg',
-    detailImage: '/assets/hero/hero-obra-alternativa.jpg',
-    alt: 'Muestra arquitectónica de mármol natural con vetas orgánicas seleccionadas',
-    detailAlt: 'Aplicación de mármol natural veteado en isla central de gran formato',
+    primaryImage: '/assets/materiales/04-marmol.webp',
+    detailImage: '/assets/materiales/04-marmol-hover.webp',
+    alt: 'Placa de mármol natural Tundra Grey con vetas orgánicas grises',
+    detailAlt: 'Mesada y bacha monolítica esculpida en mármol natural Tundra Grey',
     href: '/materiales/marmol',
     pendingRoute: '/materiales/marmol',
-    isProvisional: true
+    isProvisional: false
   }
 ];
 

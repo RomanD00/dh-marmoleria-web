@@ -330,61 +330,103 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
-  // 5. FILTRO DE PILETAS Y BACHAS (Todas / Johnson / Neue — Clases CSS sin inline styles)
+  // 5. FILTROS COMBINABLES DE PILETAS Y BACHAS (Barra editorial: Marca / Tipo / Colocación)
   // --------------------------------------------------------------------------
-  const filterButtons = document.querySelectorAll('.filter-toggle-btn');
+  const filterSelects = Array.from(document.querySelectorAll('[data-filter-select]'));
   const piletasGrid = document.getElementById('piletasCatalogGrid');
 
-  if (filterButtons.length && piletasGrid) {
+  if (filterSelects.length && piletasGrid) {
     const emptyState = document.getElementById('filterEmptyState');
     const liveStatus = document.getElementById('filterLiveStatus');
+    const visibleCountEl = document.getElementById('piletasVisibleCount');
+    const resetBtn = document.getElementById('piletasFilterReset');
+    const emptyResetBtn = document.getElementById('piletasEmptyReset');
     const cards = Array.from(piletasGrid.querySelectorAll('.product-card'));
 
-    const applyFilter = (targetBrand, clickedBtn) => {
-      filterButtons.forEach((btn) => {
-        const isPressed = btn === clickedBtn;
-        btn.classList.toggle('active', isPressed);
-        btn.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
-      });
+    const activeFilters = {
+      brand: 'all',
+      category: 'all',
+      installation: 'all'
+    };
 
+    const syncFilterSelects = () => {
+      filterSelects.forEach((selectEl) => {
+        const group = selectEl.getAttribute('data-filter-select') || 'brand';
+        const val = activeFilters[group] || 'all';
+        selectEl.value = val;
+        const fieldWrap = selectEl.closest('[data-filter-field]');
+        if (fieldWrap) {
+          fieldWrap.classList.toggle('is-active', val !== 'all');
+        }
+      });
+    };
+
+    const applyFilters = () => {
       let visibleCount = 0;
 
       cards.forEach((card) => {
-        const cardBrand = card.getAttribute('data-brand');
-        const isMatch = targetBrand === 'all' || cardBrand === targetBrand;
+        const cardBrand = card.getAttribute('data-brand') || '';
+        const cardCategory = card.getAttribute('data-category') || '';
+        const cardInstallations = (card.getAttribute('data-installation') || '')
+          .split(',')
+          .filter(Boolean);
 
-        if (isMatch) {
-          card.classList.remove('is-filter-hidden');
-          visibleCount++;
-          requestAnimationFrame(() => {
-            card.classList.remove('is-filter-fading');
-          });
-        } else {
-          card.classList.add('is-filter-fading');
-          setTimeout(() => {
-            if (card.classList.contains('is-filter-fading')) {
-              card.classList.add('is-filter-hidden');
-            }
-          }, 200);
-        }
+        const matchBrand = activeFilters.brand === 'all' || cardBrand === activeFilters.brand;
+        const matchCategory =
+          activeFilters.category === 'all' || cardCategory === activeFilters.category;
+        const matchInstallation =
+          activeFilters.installation === 'all' ||
+          cardInstallations.includes(activeFilters.installation);
+
+        const isMatch = matchBrand && matchCategory && matchInstallation;
+        card.classList.remove('is-filter-fading');
+        card.classList.toggle('is-filter-hidden', !isMatch);
+        if (isMatch) visibleCount += 1;
       });
+
+      const hasActiveFilter =
+        activeFilters.brand !== 'all' ||
+        activeFilters.category !== 'all' ||
+        activeFilters.installation !== 'all';
 
       if (emptyState) {
         emptyState.hidden = visibleCount > 0;
       }
 
+      if (visibleCountEl) {
+        visibleCountEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'modelo' : 'modelos'}`;
+      }
+
+      if (resetBtn) {
+        resetBtn.disabled = !hasActiveFilter;
+      }
+
       if (liveStatus) {
-        const labelEl = clickedBtn.querySelector('.filter-btn-text');
-        const label = labelEl ? labelEl.textContent : targetBrand;
-        liveStatus.textContent = `Filtro aplicado: ${label}. Mostrando ${visibleCount} modelo${visibleCount === 1 ? '' : 's'}.`;
+        liveStatus.textContent = `Mostrando ${visibleCount} ${visibleCount === 1 ? 'modelo' : 'modelos'}.`;
       }
     };
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyFilter(btn.getAttribute('data-filter-target') || 'all', btn);
+    const resetAllFilters = () => {
+      activeFilters.brand = 'all';
+      activeFilters.category = 'all';
+      activeFilters.installation = 'all';
+      syncFilterSelects();
+      applyFilters();
+    };
+
+    filterSelects.forEach((selectEl) => {
+      selectEl.addEventListener('change', () => {
+        const group = selectEl.getAttribute('data-filter-select') || 'brand';
+        activeFilters[group] = selectEl.value || 'all';
+        syncFilterSelects();
+        applyFilters();
       });
     });
+
+    if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+
+    syncFilterSelects();
   }
 
   // --------------------------------------------------------------------------

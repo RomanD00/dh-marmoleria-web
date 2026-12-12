@@ -28,7 +28,10 @@ import { PILETAS_PRODUCTS } from '../data/piletas';
 
     <!-- Mensaje accesible en caso de filtro vacío -->
     <div class="filter-empty-state" id="filterEmptyState" hidden>
-      <p class="empty-state-text">No se encontraron modelos para la marca seleccionada.</p>
+      <p class="empty-state-text">No se encontraron modelos con los filtros seleccionados.</p>
+      <button type="button" class="empty-reset-btn" id="piletasEmptyReset">
+        Ver todos los modelos
+      </button>
     </div>
   </div>
 </section>
@@ -104,6 +107,27 @@ import { PILETAS_PRODUCTS } from '../data/piletas';
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1rem;
     color: #706E6B;
+    margin: 0 0 16px 0;
+  }
+
+  .empty-reset-btn {
+    appearance: none;
+    background-color: #121210;
+    color: #F9F8F5;
+    border: 1px solid #121210;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .empty-reset-btn:hover,
+  .empty-reset-btn:focus-visible {
+    background-color: #773508;
+    border-color: #773508;
   }
 
   @media (max-width: 1024px) {
