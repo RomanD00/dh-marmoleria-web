@@ -64,6 +64,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'como-consultar',
     question: '¿Dónde puedo realizar mi consulta o solicitar un presupuesto?',
     answer:
-      'Podés escribirnos directamente por WhatsApp al +54 11 2824-2848 o desde la sección de Contacto de la web, y te asesoramos de forma personalizada.'
+      'Podés escribirnos directamente por WhatsApp al +54 11 2824-1848 o desde la sección de Contacto de la web, y te asesoramos de forma personalizada.'
   }
 ];

@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
   foundingYear: '2026',
   copyrightYear: '2026',
   contact: {
-    phoneDisplay: '+54 11 2824-2848',
-    phoneSchema: '+54-11-2824-2848',
-    whatsappNumber: '5491128242848',
+    phoneDisplay: '+54 11 2824-1848',
+    phoneSchema: '+54-11-2824-1848',
+    whatsappNumber: '5491128241848',
     defaultMessage: 'Hola Dodera Hermanos Marmolería, quisiera solicitar un presupuesto.'
   },
   legal: {
