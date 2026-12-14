@@ -34,6 +34,8 @@ const effectiveOgImage = ogImage.toLowerCase().endsWith('.avif') ? SITE_CONFIG.o
 const fullOgImageUrl = new URL(effectiveOgImage, SITE_CONFIG.url).toString();
 const ogImageDims = getPublicImageDimensions(effectiveOgImage);
 
+const businessImageUrl = new URL(SITE_CONFIG.ogImage, SITE_CONFIG.url).toString();
+
 const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
@@ -43,7 +45,7 @@ const businessSchema = {
   description:
     'Taller de fabricación e instalación a medida de mesadas, islas, revestimientos, piletas y mesas de arrime en mármol, granito, cuarzo y superficies sinterizadas.',
   url: SITE_CONFIG.url,
-  image: fullOgImageUrl,
+  image: businessImageUrl,
   logo: new URL(SITE_CONFIG.logoWhite, SITE_CONFIG.url).toString(),
   telephone: SITE_CONFIG.contact.phoneSchema,
   areaServed: [
@@ -87,7 +89,10 @@ const breadcrumbSchema =
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="theme-color" content="#121210" />
-<meta name="robots" content={noIndex || IS_BETA_MODE ? "noindex, nofollow" : "index, follow"} />
+<meta
+  name="robots"
+  content={IS_BETA_MODE ? 'noindex, nofollow' : noIndex ? 'noindex, follow' : 'index, follow'}
+/>
 
 <title>{title}</title>
 <meta name="description" content={description} />

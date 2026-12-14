@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
  *          (Recordar cambiar también `IS_BETA_MODE` en `astro.config.mjs` y quitar
  *           el encabezado `X-Robots-Tag` en `vercel.json`).
  */
-export const IS_BETA_MODE = true;
+export const IS_BETA_MODE = false;
 
 export const CATALOGS_PUBLISHED = true;
 export const CONTACT_PAGE_PUBLISHED = true;
