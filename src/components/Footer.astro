@@ -16,6 +16,9 @@ const galeriaNavItem = MAIN_NAV.find((item) => item.label === 'Galería');
 const galeriaHref = galeriaNavItem ? resolveMainNavHref(galeriaNavItem, 'light') : '/galeria';
 
 const whatsappHref = getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera hacer una consulta.');
+const nullStudioWhatsAppHref =
+  'https://wa.me/5491153429543?text=' +
+  encodeURIComponent('Hola Null Studio, vi la web de DH Mármoles y quisiera hacer una consulta.');
 ---
 
 <footer class="dh-footer" id="contacto">
@@ -146,10 +149,22 @@ const whatsappHref = getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera 
 
     <div class="dh-footer-rule" aria-hidden="true"></div>
 
-    <!-- Fila Inferior: Copyright (espacio derecho reservado para crédito futuro) -->
+    <!-- Fila Inferior: Copyright + Crédito Null Studio -->
     <div class="dh-footer-bottom">
       <p class="dh-footer-copy">
         &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. Todos los derechos reservados.
+      </p>
+      <p class="dh-footer-credit">
+        Desarrollado por{' '}
+        <a
+          href={nullStudioWhatsAppHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="dh-footer-credit-link"
+          aria-label="Contactar a Null Studio por WhatsApp"
+        >
+          Null Studio
+        </a>
       </p>
     </div>
   </div>
@@ -427,11 +442,32 @@ const whatsappHref = getWhatsAppUrl('Hola Dodera Hermanos Marmolería, quisiera 
     padding-top: clamp(1.5rem, 3vh, 2rem);
   }
 
-  .dh-footer-copy {
+  .dh-footer-copy,
+  .dh-footer-credit {
     font-family: var(--font-sans);
     font-size: 0.8rem;
     color: var(--ft-subtle);
     margin: 0;
+  }
+
+  .dh-footer-credit-link {
+    color: rgba(245, 243, 238, 0.72);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245, 243, 238, 0.22);
+    padding-bottom: 1px;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .dh-footer-credit-link:hover,
+  .dh-footer-credit-link:focus-visible {
+    color: var(--ft-bronze-label);
+    border-bottom-color: var(--ft-bronze-label);
+  }
+
+  .dh-footer-credit-link:focus-visible {
+    outline: 2px solid var(--ft-bronze-label);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   .dh-footer-legal {
