@@ -222,7 +222,7 @@ ul, ol {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  transition: background-color var(--transition-smooth), backdrop-filter var(--transition-smooth);
+  transition: background-color var(--transition-smooth);
 }
 
 .site-header.header-solid {
@@ -2154,17 +2154,23 @@ a.legal-link:hover {
     overflow: hidden;
   }
 
-  .site-header.is-menu-open {
+  .site-header.is-menu-open,
+  .site-header.scrolled.is-menu-open {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     background-color: rgba(18, 18, 16, 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .site-header.header-light.is-menu-open {
+  .site-header.header-light.is-menu-open,
+  .site-header.header-light.scrolled.is-menu-open {
     background-color: rgba(249, 248, 245, 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid rgba(18, 18, 16, 0.08);
   }
 
