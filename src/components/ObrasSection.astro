@@ -1,6 +1,7 @@
 ---
 import { resolveGaleriaHref } from '../config/site';
 import { OBRAS_DESTACADAS, type ObraItem } from '../data/obras';
+import { getPublicImageDimensions } from '../utils/image-meta';
 
 export interface Props {
   items?: ObraItem[];
@@ -8,6 +9,7 @@ export interface Props {
 
 const { items = OBRAS_DESTACADAS } = Astro.props;
 const [primaryObra, ...restObras] = items;
+const primaryDims = primaryObra ? getPublicImageDimensions(primaryObra.image) : null;
 const secondaryObras = restObras.slice(0, 2);
 const galeriaHref = resolveGaleriaHref('dark');
 ---
@@ -35,8 +37,8 @@ const galeriaHref = resolveGaleriaHref('dark');
                   src={primaryObra.image}
                   alt={primaryObra.imageAlt}
                   class="obra-img"
-                  width="960"
-                  height="535"
+                  width={primaryDims?.width ?? 1600}
+                  height={primaryDims?.height ?? 1200}
                   loading="lazy"
                   decoding="async"
                 />
@@ -54,7 +56,9 @@ const galeriaHref = resolveGaleriaHref('dark');
       {
         secondaryObras.length > 0 && (
           <div class="obras-secondary-stack">
-            {secondaryObras.map((obra, idx) => (
+            {secondaryObras.map((obra, idx) => {
+              const secDims = getPublicImageDimensions(obra.image);
+              return (
               <article class="obra-card obra-card-secondary">
                 <figure class="obra-figure">
                   <div class="obra-media obra-media-secondary">
@@ -62,8 +66,8 @@ const galeriaHref = resolveGaleriaHref('dark');
                       src={obra.image}
                       alt={obra.imageAlt}
                       class="obra-img"
-                      width="927"
-                      height="600"
+                      width={secDims?.width ?? 1400}
+                      height={secDims?.height ?? 1080}
                       loading="lazy"
                       decoding="async"
                     />
@@ -75,7 +79,8 @@ const galeriaHref = resolveGaleriaHref('dark');
                   </figcaption>
                 </figure>
               </article>
-            ))}
+              );
+            })}
           </div>
         )
       }

@@ -9,7 +9,7 @@
  * Flag de beta privada: las tarjetas actuales de 02 / Obras muestran fotos de referencia
  * hasta recibir la selección final de obras reales para la Galería definitiva.
  */
-export const OBRAS_GALLERY_IS_PROVISIONAL = true;
+export const OBRAS_GALLERY_IS_PROVISIONAL = false;
 
 export interface ObraItem {
   id: string;
@@ -29,28 +29,28 @@ export const OBRAS_DESTACADAS: ObraItem[] = [
     id: 'cocina-residencial',
     title: 'Cocinas e islas centrales',
     specs: 'Superficies continuas e integración a medida',
-    image: '/assets/hero/hero-obra-alternativa.jpg',
-    imageAlt: 'Cocina arquitectónica con isla central en piedra',
+    image: '/assets/obras/obra-real-01-isla.webp',
+    imageAlt: 'Isla central en cascada de granito oscuro con bacha integrada realizada por Dodera Hermanos Marmolería',
     category: 'Cocinas e Islas',
-    isProvisionalPhoto: true
+    isProvisionalPhoto: false
   },
   {
     id: 'bano-principal',
     title: 'Mesadas y bachas integradas',
     specs: 'Encuentros limpios y terminaciones a medida',
-    image: '/assets/materiales/02-cuarzo.jpg',
-    imageAlt: 'Mesada continua con bacha e iluminación natural',
-    category: 'Mesadas y Baños',
-    isProvisionalPhoto: true
+    image: '/assets/obras/obra-real-02-mesada-bacha.webp',
+    imageAlt: 'Mesada blanca de cocina con bacha de acero inoxidable y revestimiento veteado realizada por Dodera Hermanos Marmolería',
+    category: 'Mesadas y Bachas',
+    isProvisionalPhoto: false
   },
   {
     id: 'quincho-galeria',
-    title: 'Revestimientos y alzadas continuas',
-    specs: 'Vetas continuas y bloques arquitectónicos en piedra',
-    image: '/assets/materiales/04-marmol.jpg',
-    imageAlt: 'Revestimiento mural y mesada en piedra veteada',
-    category: 'Revestimientos',
-    isProvisionalPhoto: true
+    title: 'Mesadas de cocina a medida',
+    specs: 'Superficies continuas y terminaciones de precisión',
+    image: '/assets/obras/obra-real-03-mesada-cocina.webp',
+    imageAlt: 'Mesada continua de cocina en piedra clara veteada con bacha negra realizada por Dodera Hermanos Marmolería',
+    category: 'Mesadas a Medida',
+    isProvisionalPhoto: false
   }
 ];
 

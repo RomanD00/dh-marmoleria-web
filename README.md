@@ -92,8 +92,8 @@ Editar únicamente `src/config/site.ts`:
 ```ts
 export const SITE_CONFIG = {
   contact: {
-    phoneDisplay: '+54 11 2824-2848',
-    whatsappNumber: '5491128242848',
+    phoneDisplay: '+54 11 2824-1848',
+    whatsappNumber: '5491128241848',
     defaultMessage: 'Hola Dodera Hermanos Marmolería...'
   },
   social: {
@@ -201,7 +201,7 @@ Antes de redactar o publicar información comercial definitiva, se documenta el 
 
 | Elemento | Estado Actual | Fuente / Observaciones |
 |---|---|---|
-| **Teléfono / WhatsApp** | **Confirmado:** `+54 11 2824-2848` (`1128242848`) | Confirmado en briefing por el titular (Dodera Ezequiel Maximiliano). El número `+54 11 2346-2348` del mockup original era dummy y fue descartado. |
+| **Teléfono / WhatsApp** | **Confirmado:** `+54 11 2824-1848` (`1128241848`) | Confirmado en briefing por el titular (Dodera Ezequiel Maximiliano). El número `+54 11 2346-2348` del mockup original era dummy y fue descartado. |
 | **Nombre de Marca** | **Confirmado:** «Dodera Hermanos Marmolería» / «DH Mármoles» | Coincide en briefing, redes y logotipo original. |
 | **Cobertura Geográfica** | **Confirmado:** «CABA y GBA» | Confirmado en briefing y aprobado en el hero y footer. |
 | **Dirección de Taller / Local** | **No confirmado / Sin atención al público** | La clienta no informó dirección física. No inventar domicilio ni horarios. No colocar «Atención con coordinación previa». |

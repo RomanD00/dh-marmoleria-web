@@ -75,7 +75,7 @@ Criterios verificados por combinación (`54 / 54` aprobados):
 - **Instagram**: 8 posts reales de `@DH.MARMOLERIA` con enlaces individuales y avance `#igCarouselNext` (`scrollLeft: 0 → 317`).
 - **Piletas**: filtros `Johnson (3)`, `Neue (3)`, `Todas (6)` operativos sin estilos inline.
 - **FAQs**: acordeón funcional (`Pregunta 1`..`4`, `aria-expanded: "true"` al abrir) sin esquema JSON-LD `FAQPage`.
-- **Contacto**: validación de formulario y generación de URL `https://wa.me/5491128242848?...` sin envío real.
+- **Contacto**: validación de formulario y generación de URL `https://wa.me/5491128241848?...` sin envío real.
 
 ---
 
@@ -146,7 +146,7 @@ Antes de enviarle el enlace a Trinidad:
    - Debe bloquear el acceso con Vercel Deployment Protection o solicitar usuario/clave (`401` Basic Auth). **No** debe mostrar la web directamente.
 3. Probar en ventana incógnito con el acceso autorizado para cliente (**Shareable Link** o credenciales `BETA_AUTH_*`) desde escritorio y celular:
    - Recorrer `/`, `/preview-materiales`, `/preview-piletas` (filtros), `/preview-mesas`, `/preview-galeria` y `/preview-contacto`.
-   - Probar el menú móvil (hamburguesa arriba, CTA WhatsApp abajo del menú abierto y redirección limpia a `wa.me/5491128242848`).
+   - Probar el menú móvil (hamburguesa arriba, CTA WhatsApp abajo del menú abierto y redirección limpia a `wa.me/5491128241848`).
    - Probar carrusel de Instagram (`/p/...`) y acordeón FAQ.
 4. Confirmar en DevTools (`F12` → Console) ausencia total de errores de consola o bloqueos de CSP en la URL real de Vercel.
 5. Confirmar que el sitio/dominio público de producción (si ya existe en Vercel) no sufrió ningún cambio.

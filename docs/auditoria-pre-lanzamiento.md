@@ -159,10 +159,10 @@ A continuación se documentan los **22 hallazgos técnicos** detectados durante 
 - **Área afectada:** Arquitectura Astro / Configuración centralizada
 - **Archivo o componente:** `src/config/site.ts` (línea 21) vs `src/data/contacto.ts` (línea 11) y `src/components/ContactoPageContent.astro` (línea 395)
 - **Problema detectado:**  
-  `src/config/site.ts` se documenta como la «Fuente única de verdad», definiendo `whatsappNumber: '5491128242848'` (con el prefijo móvil internacional `9` para Argentina). Sin embargo, `src/data/contacto.ts` y el script inline de `ContactoPageContent.astro` definen `541128242848` (sin el `9`).
+  `src/config/site.ts` se documenta como la «Fuente única de verdad», definiendo `whatsappNumber: '5491128241848'` (con el prefijo móvil internacional `9` para Argentina). Sin embargo, `src/data/contacto.ts` y el script inline de `ContactoPageContent.astro` definen `541128241848` (sin el `9`).
 - **Evidencia concreta:**
-  - `src/config/site.ts:21`: `whatsappNumber: '5491128242848'` -> usado en Header, Footer, Hero, Materiales, Piletas y Mesas (`https://wa.me/5491128242848?...`).
-  - `src/data/contacto.ts:11`: `export const CONTACTO_WHATSAPP_NUMBER = '541128242848';` -> usado en la página de Contacto (`https://wa.me/541128242848?...`).
+  - `src/config/site.ts:21`: `whatsappNumber: '5491128241848'` -> usado en Header, Footer, Hero, Materiales, Piletas y Mesas (`https://wa.me/5491128241848?...`).
+  - `src/data/contacto.ts:11`: `export const CONTACTO_WHATSAPP_NUMBER = '541128241848';` -> usado en la página de Contacto (`https://wa.me/541128241848?...`).
 - **Severidad:** **Media**
 - **¿Bloquea el lanzamiento?:** **No** (WhatsApp redirige ambos formatos en números de AMBA, pero rompe la fuente única de verdad si el cliente cambia de número en el futuro).
 - **Solución recomendada:**  
@@ -554,7 +554,7 @@ Antes del lanzamiento definitivo (o para retirar las notas de «catálogo ilustr
 4. **Datos de Contacto e Institucionales (`src/config/site.ts` y `/preview-contacto`):**
    - Confirmar si el taller/showroom tendrá **dirección física pública** en el sitio (actualmente solo se informa cobertura en `CABA y Gran Buenos Aires`) o si la atención es exclusivamente con cita previa / online.
    - Confirmar si desean publicar un **correo electrónico corporativo** (ej. `info@dhmarmoleria.com.ar`, que aparecía en el footer del mockup pero hoy no está en el sitio).
-   - Confirmar el formato único del número de WhatsApp (`+54 9 11 2824-2848`) y las URLs definitivas de Instagram (`@dh.marmoleria`) y Facebook (`Dodera Hermanos Marmoleria`).
+   - Confirmar el formato único del número de WhatsApp (`+54 9 11 2824-1848`) y las URLs definitivas de Instagram (`@dh.marmoleria`) y Facebook (`Dodera Hermanos Marmoleria`).
 5. **Alcance de la sección `Galería` y enlaces de `Materiales`:**
    - Definir si para el lanzamiento inicial el ítem `Galería` del menú seguirá llevando a la sección `#obras` de la Homepage o si se diseñará una página interna `/galeria`.
    - Definir si las 4 tarjetas de `/materiales` (`Granito`, `Cuarzo`, `Sinterizados`, `Mármol`) seguirán abriendo WhatsApp directo en la versión 1.0 o si llevarán a subpáginas de muestras de colores/vetas.

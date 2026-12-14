@@ -69,7 +69,7 @@ simpleza y elegancia
 ## 5. Información Técnica
 - **Horarios de atención:** Lunes a viernes de 9 a 18 hs
 Sabado de 9 a 13 hs
-Telefono: 1128242848
+Telefono: 1128241848
 ig: Dh.marmoleria
 - **Email de facturación:** villordotrinidad0603@gmail.com
 - **Estado del dominio:** Ya tenemos dominio

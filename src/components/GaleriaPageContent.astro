@@ -1,22 +1,13 @@
 ---
-import { getWhatsAppUrl } from '../config/site';
-import {
-  GALERIA_HERO_CONTENT,
-  GALERIA_ITEMS,
-  GALERIA_CTA_CONTENT,
-  type GaleriaItem
-} from '../data/galeria';
+import { SITE_CONFIG, getWhatsAppUrl } from '../config/site';
+import { GALERIA_HERO_CONTENT, GALERIA_CTA_CONTENT } from '../data/galeria';
 
-export interface Props {
-  items?: GaleriaItem[];
-}
-
-const { items = GALERIA_ITEMS } = Astro.props;
 const whatsappUrl = getWhatsAppUrl(GALERIA_CTA_CONTENT.whatsappMessage);
+const instagramUrl = SITE_CONFIG.social.instagramUrl;
 ---
 
 <div class="dh-galeria-page">
-  <!-- Hero Editorial Compacto (Exclusivamente Tipográfico) -->
+  <!-- Hero Editorial Compacto -->
   <section class="dh-galeria-hero" aria-labelledby="dh-galeria-hero-title">
     <div class="container container-wide">
       <div class="dh-galeria-eyebrow-row">
@@ -34,93 +25,96 @@ const whatsappUrl = getWhatsAppUrl(GALERIA_CTA_CONTENT.whatsappMessage);
     </div>
   </section>
 
-  <!-- Portfolio Visual Asimétrico -->
-  <section class="dh-galeria-portfolio" aria-label="Selección visual de espacios en piedra">
+  <!-- Portfolio en Curaduría (Idea 1: estado vivo + 3 láminas arquitectónicas con shimmer sutil) -->
+  <section class="dh-galeria-curating" aria-labelledby="dh-curating-title">
     <div class="container container-wide">
-      <div class="dh-galeria-grid">
-        {
-          items.map((item, index) => {
-            const hasVerifiedMeta = Boolean(item.title || item.location || item.material);
-            return (
-              <figure class:list={['dh-galeria-item', item.spanClass]}>
-                <div class="dh-galeria-media">
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    class:list={[
-                      'dh-galeria-img',
-                      item.spanClass === 'span-5-portrait-left' && 'pos-top-focus'
-                    ]}
-                    width={item.width}
-                    height={item.height}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                    fetchpriority={index === 0 ? 'high' : undefined}
-                    decoding="async"
-                  />
-                </div>
-
-                <figcaption class="dh-galeria-caption">
-                  <span class="dh-galeria-num">{item.num}</span>
-                  {hasVerifiedMeta && (
-                    <div class="dh-galeria-verified-meta">
-                      {item.title && <span class="dh-galeria-item-title">{item.title}</span>}
-                      {(item.material || item.location) && (
-                        <span class="dh-galeria-item-sub">
-                          {[item.material, item.location].filter(Boolean).join(' · ')}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </figcaption>
-              </figure>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Cierre Editorial hacia WhatsApp -->
-  <section class="dh-galeria-cta" aria-labelledby="dh-galeria-cta-title">
-    <div class="container container-wide">
-      <div class="dh-galeria-cta-rule" aria-hidden="true"></div>
-
-      <div class="dh-galeria-cta-row">
-        <div class="dh-galeria-cta-copy">
-          <div class="dh-galeria-eyebrow-row dh-galeria-cta-eyebrow-row">
-            <span class="dh-galeria-rule-short" aria-hidden="true"></span>
-            <span class="dh-galeria-eyebrow">ASESORAMIENTO A MEDIDA</span>
-          </div>
-          <h2 class="dh-galeria-cta-title" id="dh-galeria-cta-title">
-            {GALERIA_CTA_CONTENT.title}
-          </h2>
-          <p class="dh-galeria-cta-desc">{GALERIA_CTA_CONTENT.description}</p>
+      <div class="dh-curating-card">
+        <div class="dh-curating-status">
+          <span class="dh-curating-pulse" aria-hidden="true"></span>
+          <span class="dh-curating-badge">PRÓXIMAMENTE</span>
         </div>
 
-        <div class="dh-galeria-cta-action">
+        <h2 class="dh-curating-title" id="dh-curating-title">
+          Estamos preparando nuestra galería de obras.
+        </h2>
+
+        <p class="dh-curating-desc">
+          Próximamente vas a poder recorrer una selección más amplia de trabajos realizados.
+          Mientras tanto, podés ver obras recientes en nuestro Instagram o consultarnos
+          directamente por WhatsApp.
+        </p>
+
+        <div class="dh-curating-actions">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-whatsapp-pill dh-galeria-wa-btn"
+            class="dh-curating-btn-primary"
           >
             <svg
-              class="icon-whatsapp"
+              class="dh-curating-wa-icon"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.9"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path
-                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-              ></path>
+              <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"></path>
+              <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path>
             </svg>
-            <span>{GALERIA_CTA_CONTENT.buttonLabel}</span>
-            <span class="dh-galeria-btn-arrow" aria-hidden="true">→</span>
+            <span>Consultar por WhatsApp</span>
+            <span aria-hidden="true">→</span>
           </a>
+
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dh-curating-btn-secondary"
+          >
+            <span>Ver trabajos en Instagram</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Anticipo visual arquitectónico: 3 láminas en curaduría con shimmer diagonal sutil -->
+      <div class="dh-curating-frames" aria-hidden="true">
+        <div class="dh-curate-frame dh-frame-large">
+          <div class="dh-frame-surface dh-shimmer-1">
+            <span class="dh-frame-cross"></span>
+          </div>
+          <div class="dh-frame-caption">
+            <span class="dh-frame-num">01</span>
+            <span class="dh-frame-sep">/</span>
+            <span class="dh-frame-label">Próximamente</span>
+          </div>
+        </div>
+
+        <div class="dh-frame-stack">
+          <div class="dh-curate-frame dh-frame-small">
+            <div class="dh-frame-surface dh-shimmer-2">
+              <span class="dh-frame-cross"></span>
+            </div>
+            <div class="dh-frame-caption">
+              <span class="dh-frame-num">02</span>
+              <span class="dh-frame-sep">/</span>
+              <span class="dh-frame-label">Próximamente</span>
+            </div>
+          </div>
+
+          <div class="dh-curate-frame dh-frame-small">
+            <div class="dh-frame-surface dh-shimmer-3">
+              <span class="dh-frame-cross"></span>
+            </div>
+            <div class="dh-frame-caption">
+              <span class="dh-frame-num">03</span>
+              <span class="dh-frame-sep">/</span>
+              <span class="dh-frame-label">Próximamente</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -129,360 +123,322 @@ const whatsappUrl = getWhatsAppUrl(GALERIA_CTA_CONTENT.whatsappMessage);
 
 <style>
   .dh-galeria-page {
-    background-color: #F9F8F5;
-    color: #1A1A1A;
+    background-color: var(--color-bg-warm, #F9F8F5);
+    color: var(--color-text-main, #1A1A1A);
   }
 
-  .dh-galeria-page .container-wide {
-    max-width: 1440px;
-    padding-left: clamp(20px, 5vw, 72px);
-    padding-right: clamp(20px, 5vw, 72px);
-  }
-
-  .dh-galeria-rule-short {
-    display: block;
-    width: 42px;
-    height: 1.75px;
-    background-color: #773508;
-    flex-shrink: 0;
+  .dh-galeria-hero {
+    padding-top: calc(var(--header-height, 90px) + clamp(2.25rem, 4.5vh, 3.5rem));
+    padding-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
   }
 
   .dh-galeria-eyebrow-row {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dh-galeria-rule-short {
+    width: 34px;
+    height: 1.5px;
+    background-color: #773508;
+    flex-shrink: 0;
   }
 
   .dh-galeria-eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.84rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #1A1A1A;
-  }
-
-  /* HERO EDITORIAL COMPACTO */
-  .dh-galeria-hero {
-    padding-top: calc(var(--header-height, 90px) + 46px);
-    padding-bottom: 0;
+    color: #773508;
   }
 
   .dh-galeria-hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.65rem, 5.1vw, 4.6rem);
-    font-weight: 500;
-    line-height: 1.03;
-    letter-spacing: -0.022em;
-    color: #1A1A1A;
-    margin: 0 0 22px 0;
-    max-width: 920px;
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 3.9vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #121210;
+    margin: 0 0 0.85rem 0;
   }
 
   .dh-galeria-hero-desc {
     font-family: var(--font-sans);
-    font-size: clamp(1.02rem, 1.35vw, 1.2rem);
-    font-weight: 400;
-    line-height: 1.56;
-    color: #2B2927;
-    margin: 0 0 38px 0;
-    max-width: 680px;
-  }
-
-  .dh-galeria-meta-bar {
-    width: 100%;
-    padding: 16px 0;
-    border-top: 1px solid rgba(26, 26, 26, 0.13);
-    border-bottom: 1px solid rgba(26, 26, 26, 0.08);
-  }
-
-  .dh-galeria-meta-note {
-    display: block;
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-style: italic;
-    line-height: 1.5;
-    color: #686560;
-  }
-
-  /* PORTFOLIO VISUAL ASIMÉTRICO */
-  .dh-galeria-portfolio {
-    padding: clamp(36px, 4.2vw, 58px) 0 clamp(44px, 5vw, 72px);
-  }
-
-  .dh-galeria-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(22px, 2.4vw, 36px) clamp(20px, 2.1vw, 32px);
-    align-items: start;
-  }
-
-  .dh-galeria-item {
-    display: flex;
-    flex-direction: column;
+    font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+    line-height: 1.6;
+    color: #5C5852;
     margin: 0;
-    min-width: 0;
+    max-width: 560px;
   }
 
-  .span-7-landscape,
-  .span-7-landscape-right {
-    grid-column: span 7;
+  .dh-galeria-curating {
+    padding-bottom: clamp(4rem, 7vh, 6rem);
   }
 
-  .span-5-portrait,
-  .span-5-portrait-left {
-    grid-column: span 5;
+  .dh-curating-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(18, 18, 16, 0.1);
+    border-top: 2px solid #773508;
+    padding: clamp(2rem, 4.5vw, 3.5rem);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
-  .span-12-panoramic {
-    grid-column: 1 / -1;
+  .dh-curating-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.15rem;
   }
 
-  .span-6-half {
-    grid-column: span 6;
-  }
-
-  .dh-galeria-media {
+  .dh-curating-pulse {
     position: relative;
-    width: 100%;
-    border-radius: 14px;
-    overflow: hidden;
-    background-color: #E8E4DC;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #773508;
+    flex-shrink: 0;
   }
 
-  .span-7-landscape .dh-galeria-media,
-  .span-5-portrait .dh-galeria-media,
-  .span-5-portrait-left .dh-galeria-media,
-  .span-7-landscape-right .dh-galeria-media {
-    height: clamp(350px, 34vw, 495px);
+  .dh-curating-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(119, 53, 8, 0.55);
+    animation: dhBronzePulse 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
   }
 
-  .span-12-panoramic .dh-galeria-media {
-    height: clamp(360px, 38vw, 540px);
-  }
-
-  .span-6-half .dh-galeria-media {
-    height: clamp(320px, 30vw, 430px);
-  }
-
-  .dh-galeria-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .dh-galeria-img.pos-top-focus {
-    object-position: center 16%;
-  }
-
-  .dh-galeria-item:hover .dh-galeria-img {
-    transform: scale(1.028);
-  }
-
-  .dh-galeria-caption {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.85rem;
-    padding-top: 0.7rem;
-  }
-
-  .dh-galeria-num {
+  .dh-curating-badge {
     font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: #773508;
-    flex-shrink: 0;
   }
 
-  .dh-galeria-illustrative-tag {
+  .dh-curating-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.7vw, 2.35rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #121210;
+    margin: 0 0 0.9rem 0;
+    max-width: 660px;
+  }
+
+  .dh-curating-desc {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    color: #686560;
-    text-align: right;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #5C5852;
+    margin: 0 0 1.85rem 0;
+    max-width: 620px;
   }
 
-  .dh-galeria-verified-meta {
+  .dh-curating-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 0.85rem;
-    justify-content: flex-end;
-    text-align: right;
-  }
-
-  .dh-galeria-item-title {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: #1A1A1A;
-  }
-
-  .dh-galeria-item-sub {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    color: #686560;
-  }
-
-  /* CIERRE EDITORIAL CTA */
-  .dh-galeria-cta {
-    padding: 0 0 clamp(56px, 6vw, 84px);
-  }
-
-  .dh-galeria-cta-rule {
-    width: 100%;
-    height: 1px;
-    background-color: rgba(26, 26, 26, 0.13);
-    margin-bottom: clamp(32px, 3.8vw, 52px);
-  }
-
-  .dh-galeria-cta-row {
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: clamp(24px, 4vw, 56px);
+    gap: 1rem 1.75rem;
   }
 
-  .dh-galeria-cta-eyebrow-row {
-    margin-bottom: 14px;
-  }
-
-  .dh-galeria-cta-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 3.2vw, 2.85rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    color: #1A1A1A;
-    margin: 0 0 12px 0;
-  }
-
-  .dh-galeria-cta-desc {
+  .dh-curating-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background-color: #121210;
+    color: #F9F8F5;
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.55;
-    color: #3A3835;
-    margin: 0;
-    max-width: 540px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.9rem 1.65rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
   }
 
-  .dh-galeria-cta-action {
+  .dh-curating-btn-primary:hover {
+    background-color: #773508;
+    transform: translateY(-1px);
+  }
+
+  .dh-curating-btn-primary:focus-visible {
+    outline: 2px solid #773508;
+    outline-offset: 3px;
+  }
+
+  .dh-curating-wa-icon {
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
   }
 
-  .dh-galeria-wa-btn {
-    padding: 0.85rem 1.85rem;
-    font-size: 0.9375rem;
+  .dh-curating-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
     font-weight: 500;
-    background-color: #773508;
-    color: #FFFFFF;
-    white-space: nowrap;
+    color: #121210;
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(18, 18, 16, 0.35);
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
-  .dh-galeria-wa-btn:hover {
-    background-color: #5D2906;
+  .dh-curating-btn-secondary:hover,
+  .dh-curating-btn-secondary:focus-visible {
+    color: #773508;
+    border-bottom-color: #773508;
   }
 
-  .dh-galeria-btn-arrow {
-    font-size: 1.05rem;
-    line-height: 1;
-    transition: transform var(--transition-fast);
+  /* 3 láminas arquitectónicas con shimmer diagonal muy sutil */
+  .dh-curating-frames {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: stretch;
   }
 
-  .dh-galeria-wa-btn:hover .dh-galeria-btn-arrow {
-    transform: translateX(3px);
+  .dh-frame-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .dh-galeria-item:hover .dh-galeria-img {
-      transform: none;
+  .dh-curate-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dh-frame-surface {
+    position: relative;
+    overflow: hidden;
+    background-color: #EFECE5;
+    border: 1px solid rgba(18, 18, 16, 0.1);
+    border-radius: 2px;
+  }
+
+  .dh-frame-large .dh-frame-surface {
+    flex: 1;
+    min-height: 390px;
+  }
+
+  .dh-frame-small .dh-frame-surface {
+    aspect-ratio: 16 / 10;
+    min-height: 170px;
+  }
+
+  .dh-frame-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.55) 48%,
+      transparent 68%
+    );
+    transform: translateX(-120%);
+    animation: dhCurateShimmer 3.8s ease-in-out infinite;
+  }
+
+  .dh-shimmer-2::before {
+    animation-delay: 0.6s;
+  }
+
+  .dh-shimmer-3::before {
+    animation-delay: 1.2s;
+  }
+
+  .dh-frame-cross {
+    position: absolute;
+    inset: 20px;
+    border: 1px dashed rgba(18, 18, 16, 0.08);
+    pointer-events: none;
+  }
+
+  .dh-frame-caption {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: #78736B;
+  }
+
+  .dh-frame-num {
+    font-weight: 600;
+    color: #773508;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .dh-frame-sep {
+    opacity: 0.45;
+  }
+
+  @keyframes dhBronzePulse {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.85;
+    }
+    70% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
     }
   }
 
-  /* TABLET & MÓVIL RESPONSIVE */
+  @keyframes dhCurateShimmer {
+    0% {
+      transform: translateX(-120%);
+    }
+    55%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+
   @media (max-width: 900px) {
-    .dh-galeria-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 18px;
+    .dh-curating-frames {
+      grid-template-columns: 1fr;
     }
 
-    .span-7-landscape,
-    .span-5-portrait,
-    .span-5-portrait-left,
-    .span-7-landscape-right,
-    .span-6-half {
-      grid-column: span 1;
-    }
-
-    .span-12-panoramic {
-      grid-column: 1 / -1;
-    }
-
-    .span-7-landscape .dh-galeria-media,
-    .span-5-portrait .dh-galeria-media,
-    .span-5-portrait-left .dh-galeria-media,
-    .span-7-landscape-right .dh-galeria-media,
-    .span-6-half .dh-galeria-media {
-      height: auto;
-      aspect-ratio: 4 / 3;
-    }
-
-    .span-12-panoramic .dh-galeria-media {
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
-
-    .dh-galeria-cta-row {
-      flex-direction: column;
-      align-items: flex-start;
+    .dh-frame-large .dh-frame-surface {
+      min-height: 240px;
+      aspect-ratio: 16 / 10;
     }
   }
 
   @media (max-width: 640px) {
-    .dh-galeria-hero {
-      padding-top: calc(var(--header-height, 68px) + 28px);
-    }
-
-    .dh-galeria-eyebrow-row {
-      margin-bottom: 16px;
-    }
-
-    .dh-galeria-hero-title {
-      font-size: 2.35rem;
-      line-height: 1.06;
-      margin-bottom: 16px;
-    }
-
-    .dh-galeria-hero-desc {
-      font-size: 0.95rem;
-      margin-bottom: 28px;
-    }
-
-    .dh-galeria-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    .span-7-landscape .dh-galeria-media,
-    .span-7-landscape-right .dh-galeria-media,
-    .span-12-panoramic .dh-galeria-media,
-    .span-6-half .dh-galeria-media {
-      aspect-ratio: 4 / 3;
-    }
-
-    .span-5-portrait .dh-galeria-media,
-    .span-5-portrait-left .dh-galeria-media {
-      aspect-ratio: 4 / 4.4;
-    }
-
-    .dh-galeria-wa-btn {
+    .dh-curating-btn-primary {
       width: 100%;
       justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dh-curating-pulse::after,
+    .dh-frame-surface::before {
+      animation: none !important;
+      display: none;
+    }
+
+    .dh-curating-btn-primary,
+    .dh-curating-btn-secondary {
+      transition: none;
+      transform: none;
     }
   }
 </style>

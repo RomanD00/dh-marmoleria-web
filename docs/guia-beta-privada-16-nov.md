@@ -71,7 +71,7 @@ Al presentarle el sitio a Trinidad, conviene aclarar explícitamente este invent
 
 ### Contenido real / aprobado en sitio
 - **Identidad y arquitectura visual** de Homepage, Header global, Footer global, 3 Catálogos y Contacto.
-- **Datos de contacto y WhatsApp oficial**: `+54 11 2824-2848` (`wa.me/5491128242848`) y enlaces de Instagram / Facebook en `src/config/site.ts`.
+- **Datos de contacto y WhatsApp oficial**: `+54 11 2824-1848` (`wa.me/5491128241848`) y enlaces de Instagram / Facebook en `src/config/site.ts`.
 - **Sección `05 / Instagram` (`src/data/instagram.ts`)**: publicaciones reales de `@dh.marmoleria` con permalinks directos (`/p/...`) e imágenes locales curadas.
 - **Formulario de Contacto (`ContactoPageContent.astro`)**: arma consulta contextual estructurada hacia WhatsApp manteniendo compatibilidad estricta con CSP (`script-src 'self'`).
 
@@ -108,7 +108,7 @@ Pasos para publicar la beta privada sin tocar producción:
 2. **Probar acceso de invitado**: validar en ventana incógnito el **Shareable Link** (o usuario/clave `BETA_AUTH_USER` / `BETA_AUTH_PASSWORD` cargados en Preview) en desktop y teléfono (iOS/Android).
 3. **Recorrido completo en beta**:
    - Portada `/`: logos nítidos en Header/Footer, tarjetas `01 / 02 / 03`, sección `02 / Obras`, carrusel `05 / Instagram` (verificar que las flechas avancen y cada imagen abra su `/p/...` real), acordeón `06 / Preguntas Frecuentes` (`Pregunta 1`..`4`).
-   - Navegar por `/preview-materiales`, `/preview-piletas` (probar filtros `Todas`, `Johnson`, `Neue`), `/preview-mesas` y `/preview-contacto` (probar envío hacia `wa.me/5491128242848`).
+   - Navegar por `/preview-materiales`, `/preview-piletas` (probar filtros `Todas`, `Johnson`, `Neue`), `/preview-mesas` y `/preview-contacto` (probar envío hacia `wa.me/5491128241848`).
    - Confirmar que `Galería` desplaza suavemente a `#obras` en portada (o vuelve a `/#obras` desde subpáginas).
 4. **Producción intacta**: verificar que el dominio público de producción siga respondiendo con la versión anterior sin rutas `/preview-*`.
 5. **Consola y CSP limpios**: comprobar en DevTools (`F12`) que no existan errores de consola ni bloqueos de `Content-Security-Policy`.
