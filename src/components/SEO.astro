@@ -14,7 +14,9 @@ export interface Props {
   canonicalPath?: string;
   ogImage?: string;
   includeFaqSchema?: boolean;
+  includeWebsiteSchema?: boolean;
   breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
   noIndex?: boolean;
 }
 
@@ -24,7 +26,9 @@ const {
   canonicalPath = Astro.url.pathname,
   ogImage = SITE_CONFIG.ogImage,
   includeFaqSchema = false,
+  includeWebsiteSchema = false,
   breadcrumbs = [],
+  extraSchemas = [],
   noIndex = false
 } = Astro.props;
 
@@ -48,12 +52,48 @@ const businessSchema = {
   image: businessImageUrl,
   logo: new URL(SITE_CONFIG.logoWhite, SITE_CONFIG.url).toString(),
   telephone: SITE_CONFIG.contact.phoneSchema,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE_CONFIG.contact.phoneSchema,
+    contactType: 'customer service',
+    areaServed: 'AR',
+    availableLanguage: ['es']
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00'
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '09:00',
+      closes: '13:00'
+    }
+  ],
   areaServed: [
     { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' },
     { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' }
   ],
   sameAs: [SITE_CONFIG.social.instagramUrl, SITE_CONFIG.social.facebookUrl]
 };
+
+const websiteSchema = includeWebsiteSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${SITE_CONFIG.url}/#website`,
+      url: SITE_CONFIG.url,
+      name: SITE_CONFIG.name,
+      alternateName: SITE_CONFIG.shortName,
+      inLanguage: 'es-AR',
+      publisher: {
+        '@id': `${SITE_CONFIG.url}/#business`
+      }
+    }
+  : null;
 
 const faqSchema =
   includeFaqSchema && !FAQ_IS_PLACEHOLDER
@@ -130,5 +170,11 @@ const breadcrumbSchema =
 
 <!-- Schema.org Datos Estructurados (SEO Local Verificado) -->
 <script type="application/ld+json" is:inline set:html={JSON.stringify(businessSchema)} />
+{websiteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />}
 {faqSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />}
 {breadcrumbSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />}
+{
+  extraSchemas.map((schema) => (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  ))
+}

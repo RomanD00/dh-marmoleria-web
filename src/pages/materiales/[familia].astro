@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import { getWhatsAppUrl } from '../../config/site';
+import { SITE_CONFIG, getWhatsAppUrl } from '../../config/site';
 import {
   MATERIAL_FAMILY_SLUGS,
   getFamilyMeta,
@@ -23,14 +23,46 @@ const models = getModelsByFamily(familiaSlug);
 const availableBrands = getAvailableBrandsForFamily(familiaSlug);
 const showBrandFilter = family.hasBrandFilter && availableBrands.length > 0;
 
+const FAMILY_SEO_TITLES: Record<MaterialFamilySlug, string> = {
+  granito: 'Mesadas de Granito Natural a Medida | Dodera Hermanos Marmolería',
+  cuarzo: 'Mesadas de Cuarzo (Purastone, Silestone y Guidoni) | DH Marmolería',
+  sinterizados: 'Piedra Sinterizada (Pura Prima, Xstone, Arklam y Vertek) | DH Marmolería',
+  marmol: 'Mármol Natural a Medida para Mesadas y Baños | Dodera Hermanos Marmolería'
+};
+
+const FAMILY_SEO_DESCRIPTIONS: Record<MaterialFamilySlug, string> = {
+  granito: `Explorá ${models.length} modelos de granito natural para mesadas de cocina, islas, quinchos y escaleras a medida en CABA y GBA. Pedí tu presupuesto en DH Marmolería.`,
+  cuarzo: `Catálogo de ${models.length} modelos de cuarzo Purastone, Silestone y Guidoni para mesadas e islas a medida en CABA y GBA. Asesoramiento por WhatsApp en DH Marmolería.`,
+  sinterizados: `Descubrí ${models.length} modelos de superficies sinterizadas Pura Prima, Xstone, Arklam y Vertek para cocinas y revestimientos a medida en CABA y GBA.`,
+  marmol: `Selección de ${models.length} placas de mármol natural para mesadas, baños, islas y revestimientos a medida en CABA y GBA. Consultá disponibilidad en DH Marmolería.`
+};
+
+const familyCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${family.name} — Catálogo de Materiales`,
+  description: FAMILY_SEO_DESCRIPTIONS[familiaSlug],
+  url: `${SITE_CONFIG.url}/materiales/${family.slug}`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: models.length,
+    itemListElement: models.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.brand ? `${item.name} (${item.brand})` : item.name,
+      url: `${SITE_CONFIG.url}${getModelHref(item)}`
+    }))
+  }
+};
+
 const familyConsultHref = getWhatsAppUrl(
   `Hola Dodera Hermanos Marmolería, quisiera consultar por opciones de ${family.name} para mi proyecto.`
 );
 ---
 
 <MainLayout
-  title={`${family.name} | Catálogo de Materiales — Dodera Hermanos Marmolería`}
-  description={family.description}
+  title={FAMILY_SEO_TITLES[familiaSlug]}
+  description={FAMILY_SEO_DESCRIPTIONS[familiaSlug]}
   canonicalPath={`/materiales/${family.slug}`}
   ogImage={family.ogImage}
   headerTheme="light"
@@ -40,6 +72,7 @@ const familyConsultHref = getWhatsAppUrl(
     { name: 'Materiales', path: '/materiales' },
     { name: family.name, path: `/materiales/${family.slug}` }
   ]}
+  extraSchemas={[familyCollectionSchema]}
 >
   <div class="mf-page">
     <!-- Hero Compacto de Familia -->

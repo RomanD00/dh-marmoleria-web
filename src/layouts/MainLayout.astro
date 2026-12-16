@@ -11,7 +11,9 @@ export interface Props {
   canonicalPath?: string;
   ogImage?: string;
   includeFaqSchema?: boolean;
+  includeWebsiteSchema?: boolean;
   breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
   headerTheme?: 'dark' | 'light';
   activeNav?: string;
   noIndex?: boolean;
@@ -23,7 +25,9 @@ const {
   canonicalPath,
   ogImage,
   includeFaqSchema = false,
+  includeWebsiteSchema = false,
   breadcrumbs = [],
+  extraSchemas = [],
   headerTheme = 'dark',
   activeNav = 'Inicio',
   noIndex = false
@@ -41,7 +45,9 @@ const {
       canonicalPath={canonicalPath}
       ogImage={ogImage}
       includeFaqSchema={includeFaqSchema}
+      includeWebsiteSchema={includeWebsiteSchema}
       breadcrumbs={breadcrumbs}
+      extraSchemas={extraSchemas}
       noIndex={noIndex}
     />
   </head>

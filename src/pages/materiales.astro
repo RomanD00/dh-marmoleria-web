@@ -2,12 +2,39 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import MaterialesCatalog from '../components/MaterialesCatalog.astro';
 import PreFooterConsultation from '../components/PreFooterConsultation.astro';
+import { SITE_CONFIG } from '../config/site';
 import { MATERIALES_PREFOOTER_CONTENT } from '../data/materiales';
+import {
+  MATERIAL_FAMILY_SLUGS,
+  MATERIAL_FAMILIES_META,
+  MATERIAL_MODELS
+} from '../data/materiales-catalogo';
+
+const materialesCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Catálogo de Materiales para Mesadas y Revestimientos',
+  description: `Catálogo de ${MATERIAL_MODELS.length} modelos de granito, cuarzo, sinterizados y mármol para mesadas e islas a medida en CABA y GBA.`,
+  url: `${SITE_CONFIG.url}/materiales`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: MATERIAL_FAMILY_SLUGS.length,
+    itemListElement: MATERIAL_FAMILY_SLUGS.map((slug, index) => {
+      const fam = MATERIAL_FAMILIES_META[slug];
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: fam.name,
+        url: `${SITE_CONFIG.url}/materiales/${fam.slug}`
+      };
+    })
+  }
+};
 ---
 
 <MainLayout
-  title="Catálogo de Materiales | Dodera Hermanos Marmolería"
-  description="Explorá nuestras cuatro familias: granito, cuarzo, sinterizados y mármol."
+  title="Materiales: Granito, Cuarzo, Sinterizados y Mármol | DH Marmolería"
+  description={`Explorá nuestros ${MATERIAL_MODELS.length} modelos de granito, cuarzo (Purastone, Silestone, Guidoni), sinterizados (Pura Prima, Xstone, Arklam, Vertek) y mármol a medida en CABA y GBA.`}
   canonicalPath="/materiales"
   ogImage="/assets/materiales/01-granito.jpg"
   headerTheme="light"
@@ -16,6 +43,7 @@ import { MATERIALES_PREFOOTER_CONTENT } from '../data/materiales';
     { name: 'Inicio', path: '/' },
     { name: 'Catálogo de Materiales', path: '/materiales' }
   ]}
+  extraSchemas={[materialesCollectionSchema]}
 >
   <MaterialesCatalog />
 

@@ -42,8 +42,6 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      changefreq: 'monthly',
-      priority: 0.8,
       lastmod: new Date(),
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/$/, '') || '/';
@@ -53,6 +51,28 @@ export default defineConfig({
         return !NON_INDEXABLE_PRODUCTION_PATHS.some(
           (path) => pathname === path || pathname.startsWith(`${path}/`) || pathname.includes(path)
         );
+      },
+      serialize(item) {
+        const pathname = new URL(item.url).pathname.replace(/\/$/, '') || '/';
+        if (pathname === '/') {
+          item.priority = 1.0;
+          item.changefreq = 'weekly';
+        } else if (
+          pathname === '/materiales' ||
+          pathname === '/materiales/granito' ||
+          pathname === '/materiales/cuarzo' ||
+          pathname === '/materiales/sinterizados' ||
+          pathname === '/materiales/marmol' ||
+          pathname === '/piletas-y-bachas' ||
+          pathname === '/contacto'
+        ) {
+          item.priority = 0.9;
+          item.changefreq = 'weekly';
+        } else {
+          item.priority = 0.7;
+          item.changefreq = 'monthly';
+        }
+        return item;
       }
     })
   ]

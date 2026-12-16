@@ -1,10 +1,12 @@
 ---
 import MainLayout from '../../../layouts/MainLayout.astro';
-import { getWhatsAppUrl } from '../../../config/site';
+import { SITE_CONFIG, getWhatsAppUrl } from '../../../config/site';
 import {
   MATERIAL_MODELS,
   getFamilyMeta,
   getModelBySlug,
+  getModelsByFamily,
+  getModelHref,
   type MaterialFamilySlug
 } from '../../../data/materiales-catalogo';
 import { getPublicImageDimensions } from '../../../utils/image-meta';
@@ -34,12 +36,50 @@ const modelLabel = model.brand
 const whatsappHref = getWhatsAppUrl(
   `Hola Dodera Hermanos Marmolería, quisiera consultar por el material ${modelLabel}.`
 );
+
+const pageTitle = `${model.name}${model.brand ? ` (${model.brand})` : ''} — ${family.name} a Medida | DH Marmolería`;
+const pageDescription = `${model.name}${model.brand ? ` de ${model.brand}` : ''} en ${family.name.toLowerCase()} para mesadas, islas y revestimientos a medida en CABA y GBA. Consultá presupuesto por WhatsApp en Dodera Hermanos Marmolería.`;
+const canonicalPath = `/materiales/${family.slug}/${model.slug}`;
+
+const productSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: model.brand ? `${model.name} (${model.brand})` : model.name,
+  category: family.name,
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}${canonicalPath}`,
+  image: model.images.map((img) => new URL(img.src, SITE_CONFIG.url).toString()),
+  ...(model.brand ? { brand: { '@type': 'Brand', name: model.brand } } : {})
+};
+
+const familyModels = getModelsByFamily(familiaSlug);
+const sameBrandModels = model.brand
+  ? familyModels.filter((item) => item.brand === model.brand)
+  : [];
+const primaryPool = sameBrandModels.length > 1 ? sameBrandModels : familyModels;
+const currentIdx = primaryPool.findIndex((item) => item.slug === model.slug);
+const relatedModels = [];
+for (let offset = 1; offset < primaryPool.length && relatedModels.length < 4; offset++) {
+  const candidate = primaryPool[(currentIdx + offset) % primaryPool.length];
+  if (candidate.slug !== model.slug) {
+    relatedModels.push(candidate);
+  }
+}
+if (relatedModels.length < 4 && primaryPool !== familyModels) {
+  const familyIdx = familyModels.findIndex((item) => item.slug === model.slug);
+  for (let offset = 1; offset < familyModels.length && relatedModels.length < 4; offset++) {
+    const candidate = familyModels[(familyIdx + offset) % familyModels.length];
+    if (candidate.slug !== model.slug && !relatedModels.some((r) => r.slug === candidate.slug)) {
+      relatedModels.push(candidate);
+    }
+  }
+}
 ---
 
 <MainLayout
-  title={`${model.name}${model.brand ? ` (${model.brand})` : ''} — ${family.name} | Dodera Hermanos Marmolería`}
-  description={`Ficha del material ${model.name} en nuestra colección de ${family.name}${model.brand ? ` (${model.brand})` : ''}. Consultanos por WhatsApp para tu proyecto.`}
-  canonicalPath={`/materiales/${family.slug}/${model.slug}`}
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={canonicalPath}
   ogImage={primaryImage.src}
   headerTheme="light"
   activeNav="Catálogo"
@@ -47,8 +87,9 @@ const whatsappHref = getWhatsAppUrl(
     { name: 'Inicio', path: '/' },
     { name: 'Materiales', path: '/materiales' },
     { name: family.name, path: `/materiales/${family.slug}` },
-    { name: model.name, path: `/materiales/${family.slug}/${model.slug}` }
+    { name: model.name, path: canonicalPath }
   ]}
+  extraSchemas={[productSchema]}
 >
   <div class="md-page">
     <section class="md-section" aria-labelledby="md-model-title">
@@ -186,6 +227,51 @@ const whatsappHref = getWhatsAppUrl(
         </div>
       </div>
     </section>
+
+    {
+      relatedModels.length > 0 && (
+        <section class="md-related" aria-labelledby="md-related-title">
+          <div class="container">
+            <div class="md-related-header">
+              <div>
+                <p class="md-related-eyebrow">EXPLORÁ MÁS OPCIONES</p>
+                <h2 class="md-related-title" id="md-related-title">
+                  Otros modelos en {family.name}
+                </h2>
+              </div>
+              <a href="/piletas-y-bachas" class="md-related-crosslink">
+                Ver Piletas y Bachas compatibles →
+              </a>
+            </div>
+
+            <div class="md-related-grid">
+              {relatedModels.map((rel) => {
+                const relImg = rel.images[0];
+                const relDims = getPublicImageDimensions(relImg.src);
+                return (
+                  <a href={getModelHref(rel)} class="md-related-card">
+                    <div class="md-related-thumb">
+                      <img
+                        src={relImg.src}
+                        alt={relImg.alt}
+                        width={relDims?.width}
+                        height={relDims?.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="md-related-body">
+                      {rel.brand && <span class="md-related-brand">{rel.brand}</span>}
+                      <span class="md-related-name">{rel.name}</span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
   </div>
 </MainLayout>
 
@@ -463,6 +549,114 @@ const whatsappHref = getWhatsAppUrl(
     text-decoration-color: var(--md-bronze);
   }
 
+  /* Enlazado interno: modelos relacionados */
+  .md-related {
+    padding-top: clamp(2.5rem, 5vh, 4rem);
+    padding-bottom: clamp(4rem, 7vh, 6rem);
+    border-top: 1px solid var(--md-hairline);
+  }
+
+  .md-related-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(1.75rem, 3vh, 2.5rem);
+  }
+
+  .md-related-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--md-bronze);
+    margin: 0 0 0.4rem;
+  }
+
+  .md-related-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--md-ink);
+    margin: 0;
+  }
+
+  .md-related-crosslink {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-bronze);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color var(--transition-fast);
+  }
+
+  .md-related-crosslink:hover,
+  .md-related-crosslink:focus-visible {
+    color: var(--md-bronze-hover);
+  }
+
+  .md-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .md-related-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 1px solid var(--md-hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .md-related-card:hover,
+  .md-related-card:focus-visible {
+    border-color: var(--md-bronze);
+    transform: translateY(-2px);
+  }
+
+  .md-related-thumb {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #EFECE6;
+  }
+
+  .md-related-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .md-related-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .md-related-brand {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--md-subtle);
+  }
+
+  .md-related-name {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--md-ink);
+  }
+
   /* Responsive */
   @media (max-width: 900px) {
     .md-grid {
@@ -472,6 +666,10 @@ const whatsappHref = getWhatsAppUrl(
 
     .md-crumbs {
       display: none;
+    }
+
+    .md-related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

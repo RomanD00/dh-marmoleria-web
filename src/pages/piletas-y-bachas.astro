@@ -3,11 +3,31 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PiletasHero from '../components/PiletasHero.astro';
 import PiletasCatalog from '../components/PiletasCatalog.astro';
 import PreFooterConsultation from '../components/PreFooterConsultation.astro';
+import { SITE_CONFIG } from '../config/site';
+import { PILETAS_PRODUCTS } from '../data/piletas';
+
+const piletasCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Catálogo de Piletas y Bachas Johnson y Neue',
+  description: `Catálogo de ${PILETAS_PRODUCTS.length} piletas y bachas Johnson y Neue para mesadas de cocina, lavadero y baño en CABA y GBA.`,
+  url: `${SITE_CONFIG.url}/piletas-y-bachas`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: PILETAS_PRODUCTS.length,
+    itemListElement: PILETAS_PRODUCTS.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `${item.name} (${item.brand === 'johnson' ? 'Johnson Acero' : 'Neue'})`,
+      url: `${SITE_CONFIG.url}/piletas-y-bachas/${item.id}`
+    }))
+  }
+};
 ---
 
 <MainLayout
-  title="Catálogo de Piletas y Bachas | Dodera Hermanos Marmolería"
-  description="Conocé los modelos de Johnson y Neue. Te ayudamos a elegir el más adecuado para tu mesada."
+  title="Piletas y Bachas Johnson y Neue para Mesadas | Dodera Hermanos Marmolería"
+  description={`Catálogo de ${PILETAS_PRODUCTS.length} piletas y bachas Johnson y Neue para cocina, lavadero y baño (sobremesada, bajo mesada y enrasadas). Asesoramiento e instalación en CABA y GBA.`}
   canonicalPath="/piletas-y-bachas"
   ogImage="/assets/piletas/johnson-luxor-si85.jpg"
   headerTheme="light"
@@ -16,6 +36,7 @@ import PreFooterConsultation from '../components/PreFooterConsultation.astro';
     { name: 'Inicio', path: '/' },
     { name: 'Catálogo de Piletas', path: '/piletas-y-bachas' }
   ]}
+  extraSchemas={[piletasCollectionSchema]}
 >
   <!-- Hero Compacto Editorial según Mockup Aprobado -->
   <PiletasHero />

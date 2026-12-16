@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
 import { PILETAS_PRODUCTS, getPiletaById } from '../../data/piletas';
 import { getPublicImageDimensions } from '../../utils/image-meta';
 
@@ -14,20 +15,71 @@ const product = getPiletaById(slug)!;
 const primaryImage = product.images[0];
 const primaryDims = getPublicImageDimensions(primaryImage.src);
 const hasMultipleImages = product.images.length > 1;
+
+const brandDisplay = product.brand === 'johnson' ? 'Johnson Acero' : 'Neue';
+const pageTitle = `${product.name} (${brandDisplay}) — ${product.categoryLabel} | DH Marmolería`;
+const pageDescription = `${product.name} de ${brandDisplay} (${product.categoryLabel}${product.installationLabel ? `, colocación ${product.installationLabel.toLowerCase()}` : ''}). Consultá por tu mesada a medida en CABA y GBA con Dodera Hermanos Marmolería.`;
+const canonicalPath = `/piletas-y-bachas/${product.id}`;
+
+const productSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  brand: {
+    '@type': 'Brand',
+    name: brandDisplay
+  },
+  category: product.categoryLabel,
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}${canonicalPath}`,
+  image: product.images.map((img) => new URL(img.src, SITE_CONFIG.url).toString()),
+  ...(product.installationLabel
+    ? {
+        additionalProperty: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Tipo de colocación',
+            value: product.installationLabel
+          }
+        ]
+      }
+    : {})
+};
+
+const sameCategoryPool = PILETAS_PRODUCTS.filter((item) => item.category === product.category);
+const primaryPool = sameCategoryPool.length > 1 ? sameCategoryPool : PILETAS_PRODUCTS;
+const currentIdx = primaryPool.findIndex((item) => item.id === product.id);
+const relatedProducts = [];
+for (let offset = 1; offset < primaryPool.length && relatedProducts.length < 4; offset++) {
+  const candidate = primaryPool[(currentIdx + offset) % primaryPool.length];
+  if (candidate.id !== product.id) {
+    relatedProducts.push(candidate);
+  }
+}
+if (relatedProducts.length < 4 && primaryPool !== PILETAS_PRODUCTS) {
+  const allIdx = PILETAS_PRODUCTS.findIndex((item) => item.id === product.id);
+  for (let offset = 1; offset < PILETAS_PRODUCTS.length && relatedProducts.length < 4; offset++) {
+    const candidate = PILETAS_PRODUCTS[(allIdx + offset) % PILETAS_PRODUCTS.length];
+    if (candidate.id !== product.id && !relatedProducts.some((r) => r.id === candidate.id)) {
+      relatedProducts.push(candidate);
+    }
+  }
+}
 ---
 
 <MainLayout
-  title={`${product.name} — ${product.brandLabel} | Dodera Hermanos Marmolería`}
-  description={`Ficha de ${product.name} (${product.brandLabel}) en nuestro catálogo de Piletas y Bachas. Consultanos por WhatsApp para tu mesada.`}
-  canonicalPath={`/piletas-y-bachas/${product.id}`}
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={canonicalPath}
   ogImage={primaryImage.src}
   headerTheme="light"
   activeNav="Catálogo"
   breadcrumbs={[
     { name: 'Inicio', path: '/' },
     { name: 'Piletas y Bachas', path: '/piletas-y-bachas' },
-    { name: product.name, path: `/piletas-y-bachas/${product.id}` }
+    { name: product.name, path: canonicalPath }
   ]}
+  extraSchemas={[productSchema]}
 >
   <div class="pd-page">
     <section class="pd-section" aria-labelledby="pd-model-title">
@@ -156,6 +208,51 @@ const hasMultipleImages = product.images.length > 1;
         </div>
       </div>
     </section>
+
+    {
+      relatedProducts.length > 0 && (
+        <section class="pd-related" aria-labelledby="pd-related-title">
+          <div class="container">
+            <div class="pd-related-header">
+              <div>
+                <p class="pd-related-eyebrow">EXPLORÁ MÁS MODELOS</p>
+                <h2 class="pd-related-title" id="pd-related-title">
+                  Otras piletas y bachas relacionadas
+                </h2>
+              </div>
+              <a href="/materiales" class="pd-related-crosslink">
+                Ver catálogo de materiales para mesadas →
+              </a>
+            </div>
+
+            <div class="pd-related-grid">
+              {relatedProducts.map((rel) => {
+                const relImg = rel.images[0];
+                const relDims = getPublicImageDimensions(relImg.src);
+                return (
+                  <a href={`/piletas-y-bachas/${rel.id}`} class="pd-related-card">
+                    <div class="pd-related-thumb">
+                      <img
+                        src={relImg.src}
+                        alt={relImg.alt}
+                        width={relDims?.width}
+                        height={relDims?.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="pd-related-body">
+                      <span class="pd-related-brand">{rel.brandLabel} · {rel.categoryLabel}</span>
+                      <span class="pd-related-name">{rel.name}</span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
   </div>
 </MainLayout>
 
@@ -403,6 +500,117 @@ const hasMultipleImages = product.images.length > 1;
     text-decoration-color: var(--pd-bronze);
   }
 
+  .pd-related {
+    padding-top: clamp(2.5rem, 5vh, 4rem);
+    padding-bottom: clamp(4rem, 7vh, 6rem);
+    border-top: 1px solid var(--pd-hairline);
+  }
+
+  .pd-related-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(1.75rem, 3vh, 2.5rem);
+  }
+
+  .pd-related-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pd-bronze);
+    margin: 0 0 0.4rem;
+  }
+
+  .pd-related-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--pd-ink);
+    margin: 0;
+  }
+
+  .pd-related-crosslink {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pd-bronze);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color var(--transition-fast);
+  }
+
+  .pd-related-crosslink:hover,
+  .pd-related-crosslink:focus-visible {
+    color: var(--pd-bronze-hover);
+  }
+
+  .pd-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .pd-related-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 1px solid var(--pd-hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .pd-related-card:hover,
+  .pd-related-card:focus-visible {
+    border-color: var(--pd-bronze);
+    transform: translateY(-2px);
+  }
+
+  .pd-related-thumb {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #EFECE6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pd-related-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.75rem;
+    display: block;
+  }
+
+  .pd-related-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .pd-related-brand {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pd-subtle);
+  }
+
+  .pd-related-name {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--pd-ink);
+  }
+
   @media (max-width: 900px) {
     .pd-grid {
       grid-template-columns: 1fr;
@@ -411,6 +619,10 @@ const hasMultipleImages = product.images.length > 1;
 
     .pd-crumbs {
       display: none;
+    }
+
+    .pd-related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
